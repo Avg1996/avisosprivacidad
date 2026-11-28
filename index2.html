@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#351078">
+
+  <title>Aviso de Privacidad | Lingo Loco</title>
+
+  <style>
+    :root {
+      --purple: #42158c;
+      --purple-dark: #190d2c;
+      --purple-light: #7438df;
+      --lime: #baff36;
+      --cyan: #50d5f5;
+      --pink: #ff6480;
+      --text: #393348;
+      --muted: #777185;
+      --background: #f7f5fc;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.7;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 20px 85px;
+      color: white;
+      background:
+        radial-gradient(circle at 15% 15%, #8745ef 0, transparent 35%),
+        linear-gradient(115deg, #5115a8, #251044 75%, #170c27);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: #baff36;
+      opacity: .07;
+      right: -70px;
+      bottom: -130px;
+    }
+
+    .hero-content {
+      max-width: 950px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .brand-icon {
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: var(--lime);
+      color: var(--purple-dark);
+      font-size: 27px;
+    }
+
+    .brand-name {
+      color: var(--lime);
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 3px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.08;
+      margin: 0 0 15px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+
+    .hero h1 span {
+      color: var(--lime);
+    }
+
+    .hero p {
+      font-size: 17px;
+      margin: 0;
+      color: #eee8ff;
+    }
+
+    .hero p strong {
+      color: var(--lime);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border: 1px solid #ffffff45;
+      border-radius: 30px;
+      background: #ffffff15;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.highlight {
+      color: #241044;
+      background: var(--lime);
+      border-color: var(--lime);
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -38px auto 55px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      padding: 25px 28px;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 10px 35px #26104b12;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--lime);
+    }
+
+    .intro strong {
+      color: var(--purple);
+    }
+
+    .card {
+      background: var(--white);
+      padding: 28px;
+      margin-bottom: 18px;
+      border-radius: 20px;
+      border: 1px solid #ece8f5;
+      box-shadow: 0 8px 28px #26104b08;
+    }
+
+    .card h2 {
+      color: var(--purple);
+      font-size: 21px;
+      margin: 0 0 14px;
+      line-height: 1.3;
+    }
+
+    .card h3 {
+      color: #35245b;
+      font-size: 16px;
+      margin: 20px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 22px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .notice {
+      background: #f1edff;
+      border-left: 4px solid var(--purple-light);
+      border-radius: 12px;
+      padding: 17px 20px;
+      margin-top: 16px;
+    }
+
+    .notice strong {
+      color: var(--purple);
+    }
+
+    .green-notice {
+      background: #f3ffdf;
+      border-left-color: #8ccf20;
+    }
+
+    a {
+      color: var(--purple-light);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 7px 15px;
+      border-radius: 30px;
+      background: #ffffff20;
+      font-size: 13px;
+    }
+
+    footer {
+      background: var(--purple-dark);
+      color: #d8d0e9;
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--lime);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 45px 20px 75px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .brand-name {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">🦜</div>
+        <div class="brand-name">LINGO LOCO</div>
+      </div>
+
+      <h1>
+        Aprende idiomas.<br>
+        <span>Tu privacidad importa.</span>
+      </h1>
+
+      <p>
+        74 idiomas · Sin anuncios · Pago único ·
+        <strong>100 % offline</strong>
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag highlight">74 idiomas</span>
+        <span class="tag">Repaso espaciado</span>
+        <span class="tag">6 tipos de ejercicio</span>
+        <span class="tag">Lecciones de 3 minutos</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 28 de noviembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Tu aprendizaje, tu dispositivo y tu privacidad.</strong>
+      <p>
+        En Lingo Loco creemos que aprender idiomas debe ser sencillo
+        y accesible. Este Aviso de Privacidad explica cómo se trata
+        la información relacionada con el uso de nuestra aplicación.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos</h2>
+
+      <p>
+        AVG Web, desarrollador de Lingo Loco, es responsable del
+        tratamiento de los datos personales que, en su caso, sean
+        recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://avg1996.github.io/avisosprivacidad/index2.html"
+           target="_blank" rel="noopener noreferrer">
+           Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. ¿Qué es Lingo Loco?</h2>
+
+      <p>
+        Lingo Loco es una aplicación móvil educativa para aprender
+        y practicar hasta 74 idiomas mediante lecciones cortas,
+        ejercicios interactivos y actividades de aprendizaje.
+      </p>
+
+      <p>Sus principales funcionalidades incluyen:</p>
+
+      <ul>
+        <li>Aprendizaje de 74 idiomas.</li>
+        <li>Lecciones de aproximadamente 3 minutos.</li>
+        <li>Sistema de repaso espaciado.</li>
+        <li>Seis tipos de ejercicios interactivos.</li>
+        <li>Más de 230 palabras y contenidos de aprendizaje.</li>
+        <li>Rachas de aprendizaje y seguimiento del progreso.</li>
+        <li>Minijuegos y actividades educativas.</li>
+        <li>Funcionamiento sin conexión a Internet.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        Para proporcionar las funciones educativas, Lingo Loco puede
+        procesar información relacionada con la actividad de aprendizaje,
+        como:
+      </p>
+
+      <ul>
+        <li>Idioma seleccionado para estudiar.</li>
+        <li>Lecciones completadas.</li>
+        <li>Respuestas y resultados de ejercicios.</li>
+        <li>Progreso de aprendizaje.</li>
+        <li>Rachas y estadísticas de uso.</li>
+        <li>Preferencias de configuración.</li>
+      </ul>
+
+      <div class="notice green-notice">
+        <strong>Aprendizaje offline:</strong>
+        la aplicación está diseñada para funcionar sin conexión
+        a Internet. La información de progreso puede almacenarse
+        localmente en el dispositivo, de acuerdo con la implementación
+        de la versión instalada.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Datos personales y cuentas de usuario</h2>
+
+      <p>
+        Lingo Loco está concebida para ofrecer una experiencia de
+        aprendizaje sin necesidad de crear una cuenta personal,
+        siempre que la versión instalada mantenga esta característica.
+      </p>
+
+      <p>
+        La aplicación no requiere proporcionar nombre, dirección,
+        número telefónico o información de perfil para utilizar
+        sus funciones educativas básicas.
+      </p>
+
+      <p>
+        Si futuras versiones incorporan cuentas, sincronización
+        o servicios adicionales que requieran información personal,
+        este aviso será actualizado.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Almacenamiento local</h2>
+
+      <p>
+        El progreso de aprendizaje, las preferencias y otros datos
+        necesarios para el funcionamiento de Lingo Loco pueden
+        almacenarse en el almacenamiento interno del dispositivo.
+      </p>
+
+      <p>
+        Esta información permite conservar el avance del usuario,
+        administrar las lecciones y proporcionar ejercicios
+        adaptados al progreso registrado.
+      </p>
+
+      <p>
+        El usuario puede eliminar los datos asociados a la aplicación
+        mediante las opciones disponibles dentro de ella o a través
+        de la configuración de Android, cuando corresponda.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Conexión a Internet y servicios externos</h2>
+
+      <p>
+        Lingo Loco está diseñada para ofrecer sus funciones de
+        aprendizaje sin conexión a Internet.
+      </p>
+
+      <p>
+        No obstante, la descarga inicial de la aplicación, las
+        actualizaciones y la gestión de compras pueden depender
+        de Google Play y de sus servicios.
+      </p>
+
+      <p>
+        Google puede procesar información conforme a sus propias
+        políticas de privacidad y condiciones de servicio.
+      </p>
+
+      <p>
+        Para consultar las prácticas de privacidad de Google:
+      </p>
+
+      <a href="https://policies.google.com/privacy"
+         target="_blank" rel="noopener noreferrer">
+        Política de Privacidad de Google
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>7. Compras y pago único</h2>
+
+      <p>
+        Lingo Loco ofrece un modelo de compra de pago único,
+        sin anuncios y sin necesidad de una suscripción recurrente,
+        de acuerdo con las condiciones mostradas en Google Play.
+      </p>
+
+      <p>
+        Las operaciones de compra se gestionan mediante la plataforma
+        de distribución correspondiente, como Google Play Billing.
+      </p>
+
+      <p>
+        AVG Web no solicita ni almacena directamente los números
+        completos de tarjetas bancarias ni los datos de seguridad
+        de los medios de pago.
+      </p>
+
+      <p>
+        La información de facturación y pago es gestionada por
+        el proveedor de la plataforma de compra conforme a sus
+        propias políticas.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Publicidad y seguimiento</h2>
+
+      <p>
+        Lingo Loco se presenta como una aplicación sin anuncios.
+        Su modelo de pago único está pensado para ofrecer una
+        experiencia de aprendizaje sin publicidad integrada.
+      </p>
+
+      <p>
+        La aplicación no debe utilizar tecnologías publicitarias
+        ni mecanismos de seguimiento comercial incompatibles
+        con esta propuesta.
+      </p>
+
+      <div class="notice">
+        Esta declaración deberá revisarse si se incorporan SDK
+        de publicidad, analítica, medición o seguimiento en futuras
+        versiones.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>9. Finalidades del tratamiento</h2>
+
+      <p>
+        La información procesada por Lingo Loco puede utilizarse
+        para las siguientes finalidades:
+      </p>
+
+      <ul>
+        <li>Permitir el funcionamiento de las lecciones.</li>
+        <li>Registrar el progreso de aprendizaje.</li>
+        <li>Administrar los repasos espaciados.</li>
+        <li>Mostrar resultados y estadísticas educativas.</li>
+        <li>Conservar las preferencias del usuario.</li>
+        <li>Gestionar las funciones de compra autorizadas.</li>
+        <li>Mejorar la estabilidad y funcionamiento de la aplicación.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>10. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas y organizativas
+        razonables para proteger la información relacionada con
+        Lingo Loco.
+      </p>
+
+      <p>
+        El almacenamiento local ayuda a reducir la necesidad de
+        transmitir información de aprendizaje a servidores externos.
+        Sin embargo, la seguridad del dispositivo también depende
+        de las medidas de protección que adopte el usuario.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Privacidad de menores de edad</h2>
+
+      <p>
+        Lingo Loco es una herramienta educativa que puede resultar
+        útil para personas de distintas edades.
+      </p>
+
+      <p>
+        La aplicación no debe recopilar deliberadamente información
+        personal de menores que no sea necesaria para proporcionar
+        sus funciones.
+      </p>
+
+      <p>
+        Cuando resulte aplicable, el tratamiento de información
+        de menores deberá realizarse conforme a la legislación
+        correspondiente y con las autorizaciones necesarias.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Derechos de privacidad</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así como
+        los demás derechos reconocidos por la legislación mexicana
+        aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el tratamiento
+        de datos personales, puedes escribir a:
+      </p>
+
+      <a href="mailto:avg199@live.com.mx">
+        avg199@live.com.mx
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>13. Conservación y eliminación de datos</h2>
+
+      <p>
+        Los datos almacenados localmente podrán conservarse mientras
+        sean necesarios para mantener el progreso y las preferencias
+        del usuario.
+      </p>
+
+      <p>
+        El usuario puede eliminar los datos locales mediante las
+        funciones disponibles en la aplicación o las herramientas
+        de administración de Android.
+      </p>
+
+      <p>
+        La eliminación de la aplicación puede borrar información
+        local, salvo aquella que permanezca en copias de seguridad
+        del dispositivo o en servicios independientes.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá modificar este Aviso de Privacidad para reflejar
+        cambios en las funcionalidades de Lingo Loco, actualizaciones
+        tecnológicas o modificaciones en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión actualizada estará disponible en esta misma página.
+        La fecha de actualización se indicará al inicio del documento.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes relacionadas
+        con este Aviso de Privacidad o con el tratamiento de
+        información en Lingo Loco, puedes contactar al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p>Ciudad de México, México</p>
+
+      <p>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <a href="https://avg1996.github.io/avisosprivacidad/index2.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>LINGO LOCO</strong><br>
+    Aprende 74 idiomas a tu propio ritmo.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
