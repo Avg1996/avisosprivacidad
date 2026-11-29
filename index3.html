@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173b91">
+
+  <title>Aviso de Privacidad | CV Studio</title>
+
+  <style>
+    :root {
+      --navy: #101b36;
+      --blue: #1745ad;
+      --blue-light: #3265d5;
+      --blue-soft: #eaf0ff;
+      --text: #39445a;
+      --muted: #778198;
+      --background: #f4f6fb;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.7;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 22px 85px;
+      color: white;
+      background:
+        radial-gradient(circle at 95% 15%, #3b65c4 0, transparent 35%),
+        linear-gradient(120deg, #101a32, #173b91 65%, #2154c4);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: #ffffff;
+      opacity: .045;
+      left: -100px;
+      bottom: -200px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .brand-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 19px;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-size: 30px;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 53px);
+      line-height: 1.1;
+      margin: 0 0 15px;
+      font-weight: 900;
+    }
+
+    .hero h1 span {
+      color: #a9c5ff;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #dce6ff;
+      margin: 0;
+      max-width: 650px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: #ffffff18;
+      border: 1px solid #ffffff40;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.highlight {
+      background: #ffffff;
+      color: var(--blue);
+      border-color: white;
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 7px 15px;
+      border-radius: 30px;
+      background: #ffffff20;
+      font-size: 13px;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -40px auto 55px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      background: white;
+      border-left: 5px solid var(--blue-light);
+      border-radius: 17px;
+      padding: 25px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px #152e6310;
+    }
+
+    .intro strong {
+      color: var(--blue);
+    }
+
+    .card {
+      background: var(--white);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      border: 1px solid #e7ebf4;
+      box-shadow: 0 8px 25px #152e6309;
+    }
+
+    .card h2 {
+      color: var(--blue);
+      font-size: 21px;
+      line-height: 1.35;
+      margin: 0 0 14px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 16px;
+      margin: 20px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 22px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .notice {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue-light);
+      border-radius: 10px;
+      padding: 17px 20px;
+      margin-top: 16px;
+    }
+
+    .notice strong {
+      color: var(--blue);
+    }
+
+    a {
+      color: var(--blue-light);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5ea;
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 45px 20px 75px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .brand-name {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">📄</div>
+        <div class="brand-name">CV STUDIO</div>
+      </div>
+
+      <h1>
+        Tu carrera profesional.<br>
+        <span>Tu información, protegida.</span>
+      </h1>
+
+      <p>
+        Crea tu currículum, personaliza tu diseño,
+        incorpora tu firma y exporta en PDF A4.
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag highlight">120 plantillas</span>
+        <span class="tag">CV editable</span>
+        <span class="tag">Firma digitalizada</span>
+        <span class="tag">PDF A4</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 29 de noviembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Tu información profesional merece protección.</strong>
+      <p>
+        En CV Studio buscamos que puedas crear y personalizar tu
+        currículum de forma sencilla. Este Aviso de Privacidad explica
+        qué información puede tratar la aplicación, para qué se utiliza
+        y qué opciones tienes para proteger tus datos personales.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos</h2>
+
+      <p>
+        AVG Web, desarrollador de CV Studio, es responsable del
+        tratamiento de los datos personales que, en su caso, sean
+        recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://avg1996.github.io/avisosprivacidad/index3.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de CV Studio</h2>
+
+      <p>
+        CV Studio es una aplicación móvil diseñada para crear,
+        editar y personalizar currículums profesionales mediante
+        herramientas y plantillas prediseñadas.
+      </p>
+
+      <p>Entre sus principales funcionalidades se encuentran:</p>
+
+      <ul>
+        <li>Acceso a una colección de 120 plantillas editables.</li>
+        <li>Creación y edición de currículums profesionales.</li>
+        <li>Personalización de información laboral y académica.</li>
+        <li>Incorporación de firma en el documento.</li>
+        <li>Generación y exportación de archivos PDF.</li>
+        <li>Formato de exportación en tamaño A4.</li>
+        <li>Preparación de documentos para impresión o envío.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        Para permitir la creación de currículums, CV Studio puede
+        procesar información que el propio usuario introduce,
+        selecciona o incorpora en sus documentos.
+      </p>
+
+      <h3>Datos de identificación y contacto</h3>
+      <ul>
+        <li>Nombre y apellidos.</li>
+        <li>Dirección de correo electrónico.</li>
+        <li>Número telefónico.</li>
+        <li>Dirección o ubicación, si el usuario decide incluirla.</li>
+        <li>Fotografía de perfil, si se utiliza esta función.</li>
+      </ul>
+
+      <h3>Información profesional y académica</h3>
+      <ul>
+        <li>Experiencia y trayectoria laboral.</li>
+        <li>Formación académica y estudios.</li>
+        <li>Habilidades y competencias.</li>
+        <li>Idiomas y certificaciones.</li>
+        <li>Referencias profesionales.</li>
+        <li>Información adicional que el usuario incorpore al CV.</li>
+      </ul>
+
+      <h3>Archivos y elementos gráficos</h3>
+      <ul>
+        <li>Fotografías seleccionadas para el currículum.</li>
+        <li>Firmas incorporadas al documento.</li>
+        <li>Archivos PDF generados.</li>
+        <li>Otros elementos gráficos compatibles.</li>
+      </ul>
+
+      <div class="notice">
+        <strong>Importante:</strong>
+        el usuario decide qué información personal incorpora
+        voluntariamente en cada currículum.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información introducida en CV Studio puede utilizarse
+        para las siguientes finalidades:
+      </p>
+
+      <ul>
+        <li>Crear y personalizar currículums profesionales.</li>
+        <li>Mostrar los datos dentro de las plantillas seleccionadas.</li>
+        <li>Permitir la edición de secciones y contenidos.</li>
+        <li>Incorporar fotografías y firmas.</li>
+        <li>Generar documentos PDF en tamaño A4.</li>
+        <li>Guardar borradores o documentos, si la función está disponible.</li>
+        <li>Facilitar la exportación y el uso compartido de documentos.</li>
+        <li>Mantener el funcionamiento y estabilidad de la aplicación.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Almacenamiento de información</h2>
+
+      <p>
+        La información de los currículums puede procesarse y
+        almacenarse en el dispositivo del usuario, dependiendo
+        de la implementación de la aplicación y de las funciones
+        habilitadas.
+      </p>
+
+      <p>
+        Los documentos generados pueden guardarse en las ubicaciones
+        que el usuario seleccione, como el almacenamiento del
+        dispositivo o una carpeta de documentos.
+      </p>
+
+      <p>
+        Si se utilizan servicios de almacenamiento en la nube,
+        sincronización o servidores externos, estos deberán
+        identificarse y describirse conforme a su funcionamiento real.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Fotografías, archivos y permisos</h2>
+
+      <h3>Acceso a fotografías e imágenes</h3>
+      <p>
+        La aplicación puede utilizar el selector de fotografías
+        del dispositivo para permitir que el usuario incorpore
+        una imagen a su currículum.
+      </p>
+
+      <h3>Acceso a archivos y documentos</h3>
+      <p>
+        Puede utilizar mecanismos de Android para guardar,
+        generar o exportar documentos PDF y otros archivos
+        compatibles.
+      </p>
+
+      <h3>Firma</h3>
+      <p>
+        Si la aplicación ofrece una herramienta de firma,
+        el usuario puede crear o incorporar una representación
+        gráfica de su firma para integrarla en el documento.
+      </p>
+
+      <p>
+        Los permisos se solicitan únicamente cuando son necesarios
+        para ejecutar las funciones correspondientes y pueden
+        administrarse desde la configuración del dispositivo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Documentos PDF y uso compartido</h2>
+
+      <p>
+        CV Studio permite generar currículums en formato PDF
+        y tamaño A4 para su impresión, almacenamiento o envío.
+      </p>
+
+      <p>
+        Cuando el usuario decide compartir un documento mediante
+        correo electrónico, mensajería, almacenamiento en la nube
+        u otra aplicación externa, el archivo se entrega al servicio
+        seleccionado por el propio usuario.
+      </p>
+
+      <p>
+        Una vez compartido, el tratamiento del documento dependerá
+        de las políticas y condiciones del proveedor externo.
+      </p>
+
+      <div class="notice">
+        Los currículums pueden contener información personal
+        y profesional. Recomendamos revisar el contenido del PDF
+        antes de enviarlo o publicarlo.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>8. Transferencia y comunicación de datos</h2>
+
+      <p>
+        AVG Web no comercializa los datos personales introducidos
+        por los usuarios en sus currículums.
+      </p>
+
+      <p>
+        La información puede ser comunicada a terceros cuando
+        el usuario decide utilizar funciones externas de
+        almacenamiento, impresión o envío de documentos, o cuando
+        exista una obligación legal aplicable.
+      </p>
+
+      <p>
+        Cualquier servicio externo integrado directamente en
+        la aplicación deberá ser informado conforme a su función
+        y a los datos que pueda tratar.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas y organizativas
+        razonables para proteger la información relacionada con
+        CV Studio.
+      </p>
+
+      <p>
+        Sin embargo, ningún sistema de almacenamiento o transmisión
+        digital puede garantizar seguridad absoluta.
+      </p>
+
+      <p>
+        Recomendamos proteger el dispositivo mediante contraseña,
+        PIN, biometría u otros mecanismos de seguridad disponibles.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Servicios de terceros</h2>
+
+      <p>
+        Algunas funciones pueden depender de plataformas externas,
+        por ejemplo:
+      </p>
+
+      <ul>
+        <li>Google Play para la distribución de la aplicación.</li>
+        <li>Servicios de Android para guardar o compartir documentos.</li>
+        <li>Aplicaciones externas seleccionadas por el usuario.</li>
+        <li>Servicios de almacenamiento, si se incorporan.</li>
+      </ul>
+
+      <p>
+        Estos proveedores pueden tratar información conforme
+        a sus propios avisos de privacidad y condiciones de uso.
+      </p>
+
+      <p>
+        Política de privacidad de Google:
+        <a href="https://policies.google.com/privacy"
+           target="_blank" rel="noopener noreferrer">
+          https://policies.google.com/privacy
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Privacidad de menores de edad</h2>
+
+      <p>
+        CV Studio es una herramienta orientada principalmente
+        a la elaboración de documentos profesionales y académicos.
+      </p>
+
+      <p>
+        No está diseñada para recopilar deliberadamente información
+        personal de menores de edad. Cuando resulte aplicable,
+        el tratamiento de datos deberá realizarse conforme a
+        la legislación correspondiente y con las autorizaciones
+        necesarias.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así como
+        los demás derechos reconocidos por la legislación mexicana
+        aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el tratamiento
+        de datos personales, puedes comunicarte con AVG Web:
+      </p>
+
+      <p>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>13. Conservación y eliminación de datos</h2>
+
+      <p>
+        La información podrá conservarse durante el tiempo necesario
+        para proporcionar las funcionalidades solicitadas por
+        el usuario o cumplir con las obligaciones legales aplicables.
+      </p>
+
+      <p>
+        El usuario puede eliminar los documentos y datos que
+        haya guardado mediante las funciones disponibles en
+        la aplicación o desde las herramientas de administración
+        de archivos de Android.
+      </p>
+
+      <p>
+        La desinstalación de la aplicación puede eliminar información
+        local, pero no necesariamente los documentos exportados,
+        compartidos o guardados en ubicaciones independientes.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad para
+        reflejar cambios en las funciones de CV Studio, nuevas
+        herramientas, integraciones tecnológicas o modificaciones
+        en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma página,
+        indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Contacto</h2>
+
+      <p>
+        Para cualquier duda, comentario o solicitud relacionada
+        con este Aviso de Privacidad o con el tratamiento de
+        información en CV Studio, puedes contactar al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p>Ciudad de México, México</p>
+
+      <p>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <a href="https://avg1996.github.io/avisosprivacidad/index3.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>CV STUDIO</strong><br>
+    Crea tu CV. Firma. Exporta en PDF A4.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
