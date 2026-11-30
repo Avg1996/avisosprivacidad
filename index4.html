@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071c2b">
+
+  <title>Aviso de Privacidad | Tasa Viva</title>
+
+  <style>
+    :root {
+      --navy: #071522;
+      --navy-light: #102d42;
+      --blue: #2367d9;
+      --cyan: #25cbb0;
+      --mint: #42dfbd;
+      --text: #3e5060;
+      --muted: #788b9a;
+      --background: #f2f7f9;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.7;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 22px 85px;
+      color: white;
+      background:
+        radial-gradient(circle at 90% 20%, #087c75 0, transparent 35%),
+        radial-gradient(circle at 75% 100%, #164ba4 0, transparent 40%),
+        linear-gradient(120deg, #071522, #0a2939 65%, #102d53);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .09;
+      background-image:
+        linear-gradient(#ffffff 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff 1px, transparent 1px);
+      background-size: 55px 55px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 28px;
+    }
+
+    .brand-icon {
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: white;
+      font-size: 31px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #24d0ae, #2473e5);
+      box-shadow: 0 8px 25px #13c9b033;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .brand-name span {
+      color: var(--mint);
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.1;
+      margin: 0 0 15px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: var(--mint);
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: 17px;
+      color: #d0e2ee;
+      margin: 0;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: #ffffff17;
+      border: 1px solid #ffffff35;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.highlight {
+      background: var(--mint);
+      color: #062a2a;
+      border-color: var(--mint);
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 7px 15px;
+      border-radius: 30px;
+      background: #ffffff19;
+      font-size: 13px;
+      color: #dcecf1;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -40px auto 55px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      background: white;
+      border-left: 5px solid var(--cyan);
+      border-radius: 17px;
+      padding: 25px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px #092b3c12;
+    }
+
+    .intro strong {
+      color: #087e78;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      border: 1px solid #e3edf0;
+      box-shadow: 0 8px 25px #092b3c09;
+    }
+
+    .card h2 {
+      color: #087e78;
+      font-size: 21px;
+      line-height: 1.35;
+      margin: 0 0 14px;
+    }
+
+    .card h3 {
+      color: var(--navy-light);
+      font-size: 16px;
+      margin: 20px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 22px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .notice {
+      background: #e9f9f6;
+      border-left: 4px solid var(--cyan);
+      border-radius: 10px;
+      padding: 17px 20px;
+      margin-top: 16px;
+    }
+
+    .notice strong {
+      color: #087e78;
+    }
+
+    a {
+      color: #087eaa;
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #c7d9e2;
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--mint);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 45px 20px 75px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">↗</div>
+        <div class="brand-name">TASA <span>VIVA</span></div>
+      </div>
+
+      <h1>
+        Tus divisas.<br>
+        <span>Tu información protegida.</span>
+      </h1>
+
+      <p>
+        Consulta monedas, convierte divisas y explora gráficos
+        de tendencias con información transparente sobre tu privacidad.
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag highlight">+150 divisas</span>
+        <span class="tag">Conversor instantáneo</span>
+        <span class="tag">Gráficos de 1S a 5A</span>
+        <span class="tag">Sin publicidad</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 30 de noviembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>La transparencia también importa al convertir divisas.</strong>
+      <p>
+        En Tasa Viva buscamos ofrecer una herramienta sencilla
+        para consultar tipos de cambio, convertir monedas y
+        visualizar tendencias. Este Aviso de Privacidad explica
+        qué información puede tratar la aplicación y cómo se utiliza.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos</h2>
+
+      <p>
+        AVG Web, desarrollador de Tasa Viva, es responsable del
+        tratamiento de los datos personales que, en su caso,
+        sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://avg1996.github.io/avisosprivacidad/index4.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de Tasa Viva</h2>
+
+      <p>
+        Tasa Viva es una aplicación móvil diseñada para consultar
+        tipos de cambio y realizar conversiones entre distintas
+        monedas del mundo.
+      </p>
+
+      <p>Entre sus principales funcionalidades se encuentran:</p>
+
+      <ul>
+        <li>Consulta de más de 150 divisas.</li>
+        <li>Conversión instantánea entre monedas.</li>
+        <li>Visualización de tipos de cambio.</li>
+        <li>Gráficos de tendencias históricas.</li>
+        <li>Consulta de periodos desde una semana hasta cinco años.</li>
+        <li>Comparación de valores entre diferentes monedas.</li>
+        <li>Interfaz sin publicidad integrada.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        Para proporcionar sus funciones, Tasa Viva puede procesar
+        diferentes tipos de información dependiendo de las opciones
+        utilizadas por el usuario.
+      </p>
+
+      <h3>Datos de conversión</h3>
+
+      <ul>
+        <li>Moneda de origen y moneda de destino.</li>
+        <li>Cantidad introducida para realizar conversiones.</li>
+        <li>Preferencias de divisas seleccionadas.</li>
+        <li>Configuraciones relacionadas con la visualización.</li>
+      </ul>
+
+      <h3>Datos de consulta</h3>
+
+      <ul>
+        <li>Tipos de cambio solicitados.</li>
+        <li>Periodos históricos seleccionados.</li>
+        <li>Divisas consultadas para visualizar tendencias.</li>
+      </ul>
+
+      <h3>Información técnica</h3>
+
+      <p>
+        Dependiendo de los servicios integrados, podrían procesarse
+        datos técnicos como versión de la aplicación, versión del
+        sistema operativo, modelo del dispositivo o registros de
+        errores necesarios para mantener la estabilidad.
+      </p>
+
+      <div class="notice">
+        <strong>Importante:</strong>
+        las cantidades introducidas en el conversor no requieren
+        por sí mismas información de identificación personal.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información procesada puede utilizarse para las siguientes
+        finalidades:
+      </p>
+
+      <ul>
+        <li>Realizar conversiones entre monedas.</li>
+        <li>Consultar tipos de cambio actualizados.</li>
+        <li>Mostrar gráficos históricos y tendencias.</li>
+        <li>Recordar preferencias de consulta, si existe esta función.</li>
+        <li>Mejorar el rendimiento y la estabilidad de la aplicación.</li>
+        <li>Detectar y corregir errores técnicos.</li>
+        <li>Proporcionar las funcionalidades solicitadas por el usuario.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Tipos de cambio y proveedores externos</h2>
+
+      <p>
+        Para ofrecer información sobre divisas y tipos de cambio,
+        Tasa Viva puede utilizar servicios externos o proveedores
+        de información financiera que suministren cotizaciones
+        y datos históricos.
+      </p>
+
+      <p>
+        Cuando se realizan solicitudes a dichos servicios, pueden
+        transmitirse datos técnicos de conexión y los parámetros
+        necesarios para obtener la información solicitada, como
+        las monedas consultadas y el periodo histórico.
+      </p>
+
+      <p>
+        Los proveedores externos pueden tratar esta información
+        conforme a sus propias políticas de privacidad y condiciones
+        de servicio.
+      </p>
+
+      <div class="notice">
+        El proveedor concreto de datos de divisas deberá identificarse
+        en este aviso cuando se confirme qué API o servicio utiliza
+        la versión publicada de Tasa Viva.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6. Conexión a Internet</h2>
+
+      <p>
+        Las funciones de consulta de tipos de cambio y gráficos
+        históricos pueden requerir conexión a Internet para obtener
+        información de los proveedores correspondientes.
+      </p>
+
+      <p>
+        La disponibilidad de los datos puede depender de la conexión,
+        del proveedor externo y de la frecuencia con la que se
+        actualicen sus cotizaciones.
+      </p>
+
+      <p>
+        Los datos de conversión mostrados son informativos y pueden
+        diferir de los tipos de cambio aplicados por bancos,
+        instituciones financieras o proveedores de pagos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Almacenamiento de información</h2>
+
+      <p>
+        La aplicación puede almacenar localmente determinadas
+        preferencias, monedas seleccionadas o información necesaria
+        para facilitar las consultas posteriores, siempre que estas
+        funciones estén habilitadas.
+      </p>
+
+      <p>
+        Si se utilizan mecanismos de caché para mostrar datos
+        previamente consultados, estos podrán permanecer
+        temporalmente en el dispositivo.
+      </p>
+
+      <p>
+        La información que se almacene dependerá de las características
+        implementadas en la versión instalada.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Publicidad y seguimiento</h2>
+
+      <p>
+        Tasa Viva se presenta como una aplicación sin publicidad
+        integrada. Su experiencia de uso no está diseñada para
+        mostrar anuncios comerciales.
+      </p>
+
+      <p>
+        No se deben incorporar tecnologías publicitarias o mecanismos
+        de seguimiento comercial incompatibles con esta característica.
+      </p>
+
+      <p>
+        Si en futuras versiones se incorporan herramientas de analítica,
+        medición o diagnóstico, se actualizará este aviso para explicar
+        la información que puedan recopilar.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa los datos personales de los usuarios.
+      </p>
+
+      <p>
+        La información puede ser comunicada a proveedores tecnológicos
+        cuando sea necesario para obtener tipos de cambio, consultar
+        datos históricos o mantener el funcionamiento de la aplicación.
+      </p>
+
+      <p>
+        También podrá comunicarse información cuando exista una
+        obligación legal aplicable.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas y organizativas
+        razonables para proteger la información relacionada con
+        Tasa Viva.
+      </p>
+
+      <p>
+        Sin embargo, ningún sistema de transmisión o almacenamiento
+        digital puede garantizar seguridad absoluta.
+      </p>
+
+      <p>
+        La aplicación debe utilizar conexiones seguras cuando se
+        comunique con proveedores externos que proporcionen
+        información de divisas.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Servicios de terceros</h2>
+
+      <p>
+        Algunas funcionalidades pueden depender de plataformas
+        y servicios externos, entre ellos:
+      </p>
+
+      <ul>
+        <li>Google Play para la distribución de la aplicación.</li>
+        <li>Proveedores de datos de tipos de cambio.</li>
+        <li>Servicios de alojamiento o infraestructura tecnológica.</li>
+        <li>Herramientas de diagnóstico, si se encuentran integradas.</li>
+      </ul>
+
+      <p>
+        Cada proveedor externo es responsable de sus propias prácticas
+        de tratamiento de información.
+      </p>
+
+      <p>
+        Política de privacidad de Google:
+        <a href="https://policies.google.com/privacy"
+           target="_blank" rel="noopener noreferrer">
+          https://policies.google.com/privacy
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Privacidad de menores de edad</h2>
+
+      <p>
+        Tasa Viva es una herramienta de consulta y conversión de
+        divisas de uso general. No está diseñada para recopilar
+        deliberadamente información personal de menores de edad.
+      </p>
+
+      <p>
+        Cuando resulte aplicable, el tratamiento de datos personales
+        de menores deberá realizarse conforme a la legislación
+        correspondiente y con las autorizaciones necesarias.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>13. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así como
+        los demás derechos reconocidos por la legislación mexicana
+        aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el tratamiento
+        de datos personales, puedes comunicarte con AVG Web:
+      </p>
+
+      <a href="mailto:avg199@live.com.mx">
+        avg199@live.com.mx
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>14. Conservación y eliminación de datos</h2>
+
+      <p>
+        La información podrá conservarse durante el tiempo necesario
+        para proporcionar las funciones solicitadas o cumplir con
+        obligaciones legales aplicables.
+      </p>
+
+      <p>
+        Los datos y preferencias almacenados localmente podrán
+        eliminarse mediante las opciones disponibles en la aplicación
+        o desde la configuración de Android.
+      </p>
+
+      <p>
+        La eliminación de la aplicación puede borrar información
+        local, salvo aquella que permanezca en copias de seguridad
+        o servicios externos independientes.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad para
+        reflejar cambios en las funcionalidades de Tasa Viva,
+        proveedores de información, integraciones tecnológicas
+        o modificaciones en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma página,
+        indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>16. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes relacionadas
+        con este Aviso de Privacidad o con el tratamiento de
+        información en Tasa Viva, puedes contactar al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p>Ciudad de México, México</p>
+
+      <p>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <a href="https://avg1996.github.io/avisosprivacidad/index4.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>TASA VIVA</strong><br>
+    Todas las divisas del mundo.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
