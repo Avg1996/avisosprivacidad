@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075b57">
+
+  <title>Aviso de Privacidad | TripPlanner</title>
+
+  <style>
+    :root {
+      --dark: #073b3a;
+      --primary: #087b75;
+      --teal: #16a69b;
+      --mint: #b9eee3;
+      --coral: #ffb7a4;
+      --text: #40565a;
+      --muted: #788d90;
+      --background: #f2f8f7;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.7;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 22px 85px;
+      color: white;
+      background:
+        radial-gradient(circle at 90% 20%, #218d83 0, transparent 36%),
+        radial-gradient(circle at 10% 100%, #126d68 0, transparent 40%),
+        linear-gradient(120deg, #073c3b, #08756e 70%, #075b57);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid #ffffff20;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 450px;
+      height: 450px;
+      right: -100px;
+      top: -200px;
+    }
+
+    .hero::after {
+      width: 550px;
+      height: 550px;
+      right: -150px;
+      top: -250px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .brand-icon {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: white;
+      font-size: 34px;
+      background: linear-gradient(135deg, #20b5a7, #087a78);
+      box-shadow: 0 8px 25px #002c2b40;
+    }
+
+    .brand-name {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+    }
+
+    .brand-subtitle {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-top: 2px;
+      font-weight: bold;
+      color: var(--mint);
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 53px);
+      line-height: 1.12;
+      margin: 0 0 18px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: var(--coral);
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: 17px;
+      color: #e0f1ed;
+      margin: 0;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: #ffffff18;
+      border: 1px solid #ffffff35;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.highlight {
+      background: var(--mint);
+      color: var(--dark);
+      border-color: var(--mint);
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 7px 15px;
+      border-radius: 30px;
+      background: #ffffff20;
+      font-size: 13px;
+      color: #e1f4ef;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -40px auto 55px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      background: white;
+      border-left: 5px solid var(--teal);
+      border-radius: 17px;
+      padding: 25px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px #073b3a12;
+    }
+
+    .intro strong {
+      color: var(--primary);
+    }
+
+    .card {
+      background: var(--white);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      border: 1px solid #e3efec;
+      box-shadow: 0 8px 25px #073b3a09;
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 21px;
+      line-height: 1.35;
+      margin: 0 0 14px;
+    }
+
+    .card h3 {
+      color: var(--dark);
+      font-size: 16px;
+      margin: 20px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 22px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .notice {
+      background: #eaf8f5;
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 17px 20px;
+      margin-top: 16px;
+    }
+
+    .notice strong {
+      color: var(--primary);
+    }
+
+    .warning {
+      background: #fff3ed;
+      border-left-color: var(--coral);
+    }
+
+    .warning strong {
+      color: #a34c37;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #c9e0dc;
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--mint);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 45px 20px 75px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .brand-name {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">✈</div>
+        <div>
+          <div class="brand-name">TripPlanner</div>
+          <span class="brand-subtitle">ORGANIZADOR DE VIAJES</span>
+        </div>
+      </div>
+
+      <h1>
+        Cada viaje,<br>
+        <span>tu privacidad protegida.</span>
+      </h1>
+
+      <p>
+        Organiza itinerarios, presupuestos, vuelos, hoteles
+        y documentos. Tu información de viaje merece protección.
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag highlight">Itinerarios</span>
+        <span class="tag">Presupuestos</span>
+        <span class="tag">Vuelos y hoteles</span>
+        <span class="tag">Documentos</span>
+        <span class="tag">Offline</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 3 de diciembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Tus viajes son personales. Tu información también.</strong>
+      <p>
+        TripPlanner está diseñada para ayudarte a organizar tus viajes
+        desde un solo lugar. Este Aviso de Privacidad explica qué
+        información puede procesar la aplicación, cómo se utiliza,
+        dónde puede almacenarse y cuáles son tus derechos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos</h2>
+
+      <p>
+        AVG Web, desarrollador de TripPlanner, es responsable del
+        tratamiento de los datos personales que, en su caso,
+        sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de TripPlanner</h2>
+
+      <p>
+        TripPlanner es una aplicación móvil diseñada para facilitar
+        la planificación, organización y seguimiento de viajes.
+      </p>
+
+      <p>Entre sus principales funcionalidades se encuentran:</p>
+
+      <ul>
+        <li>Creación y administración de viajes.</li>
+        <li>Organización de itinerarios y actividades.</li>
+        <li>Administración de presupuestos y gastos.</li>
+        <li>Registro de vuelos y horarios.</li>
+        <li>Organización de hoteles y alojamientos.</li>
+        <li>Gestión de documentos relacionados con los viajes.</li>
+        <li>Listas de tareas y checklist de viaje.</li>
+        <li>Seguimiento del avance de la planificación.</li>
+        <li>Funcionamiento sin conexión a Internet.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        TripPlanner puede procesar información que el usuario
+        introduce voluntariamente para organizar sus viajes.
+      </p>
+
+      <h3>Información personal</h3>
+      <ul>
+        <li>Nombre del viajero, si se introduce.</li>
+        <li>Información de contacto, si se incorpora.</li>
+        <li>Preferencias personales de viaje.</li>
+      </ul>
+
+      <h3>Información de itinerarios</h3>
+      <ul>
+        <li>Destinos y ciudades.</li>
+        <li>Fechas de salida y regreso.</li>
+        <li>Actividades y lugares que se planea visitar.</li>
+        <li>Horarios y notas de viaje.</li>
+      </ul>
+
+      <h3>Información de vuelos y alojamiento</h3>
+      <ul>
+        <li>Aerolíneas y números de vuelo.</li>
+        <li>Horarios y fechas de vuelos.</li>
+        <li>Datos de reservas introducidos por el usuario.</li>
+        <li>Información de hoteles y alojamientos.</li>
+        <li>Direcciones y números de confirmación, si se guardan.</li>
+      </ul>
+
+      <h3>Información financiera del viaje</h3>
+      <ul>
+        <li>Presupuestos estimados.</li>
+        <li>Gastos registrados.</li>
+        <li>Monedas y cantidades utilizadas.</li>
+        <li>Totales y balances de viaje.</li>
+      </ul>
+
+      <h3>Documentos y archivos</h3>
+      <ul>
+        <li>Archivos relacionados con el viaje.</li>
+        <li>Comprobantes y confirmaciones.</li>
+        <li>Fotografías o imágenes seleccionadas.</li>
+        <li>Notas y documentos personales.</li>
+      </ul>
+
+      <div class="notice warning">
+        <strong>Información sensible:</strong>
+        los documentos de viaje pueden contener datos personales
+        o identificadores oficiales. Se recomienda guardar únicamente
+        la información necesaria y proteger el dispositivo.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información procesada por TripPlanner puede utilizarse
+        para las siguientes finalidades:
+      </p>
+
+      <ul>
+        <li>Crear y administrar viajes.</li>
+        <li>Organizar itinerarios y actividades.</li>
+        <li>Registrar vuelos, hoteles y alojamientos.</li>
+        <li>Controlar presupuestos y gastos.</li>
+        <li>Guardar documentos y comprobantes.</li>
+        <li>Administrar listas de tareas y pendientes.</li>
+        <li>Mostrar el progreso de la planificación.</li>
+        <li>Conservar las preferencias del usuario.</li>
+        <li>Mejorar el funcionamiento y estabilidad de la aplicación.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Almacenamiento local y funcionamiento offline</h2>
+
+      <p>
+        TripPlanner está diseñada para permitir que el usuario
+        organice sus viajes sin depender de una conexión permanente
+        a Internet.
+      </p>
+
+      <p>
+        La información de itinerarios, presupuestos, vuelos, hoteles,
+        documentos y preferencias puede almacenarse localmente
+        en el dispositivo.
+      </p>
+
+      <p>
+        El almacenamiento local permite consultar y administrar
+        la información registrada sin conexión, siempre que
+        las funciones correspondientes estén disponibles.
+      </p>
+
+      <div class="notice">
+        <strong>Importante:</strong>
+        el funcionamiento offline no significa necesariamente
+        que ninguna información pueda transmitirse por Internet.
+        Las integraciones externas, copias de seguridad o funciones
+        de sincronización deben declararse según su implementación.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6. Documentos y archivos de viaje</h2>
+
+      <p>
+        La aplicación puede permitir guardar o adjuntar documentos
+        relacionados con los viajes, como comprobantes, reservas,
+        itinerarios y archivos personales.
+      </p>
+
+      <p>
+        Estos archivos pueden contener información confidencial.
+        El usuario es responsable de seleccionar los documentos
+        que desea incorporar y de proteger el acceso a su dispositivo.
+      </p>
+
+      <p>
+        Cuando el usuario decide compartir un documento mediante
+        correo electrónico, mensajería u otra aplicación, el archivo
+        se entrega al servicio externo seleccionado.
+      </p>
+
+      <p>
+        El tratamiento posterior dependerá de las políticas
+        y condiciones de dicho proveedor.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Ubicación y destinos de viaje</h2>
+
+      <p>
+        TripPlanner puede procesar los nombres de destinos,
+        ciudades, direcciones y lugares que el usuario introduce
+        para organizar sus itinerarios.
+      </p>
+
+      <p>
+        Esta información no implica necesariamente que la aplicación
+        acceda a la ubicación GPS del dispositivo.
+      </p>
+
+      <p>
+        Si se incorpora una función de geolocalización, deberá
+        solicitar los permisos correspondientes y explicar
+        su finalidad y tratamiento de datos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Permisos del dispositivo</h2>
+
+      <p>
+        Dependiendo de las funciones habilitadas, TripPlanner
+        puede solicitar determinados permisos de Android.
+      </p>
+
+      <h3>Archivos y documentos</h3>
+      <p>
+        Para seleccionar, adjuntar o guardar documentos relacionados
+        con los viajes.
+      </p>
+
+      <h3>Fotografías e imágenes</h3>
+      <p>
+        Para incorporar imágenes a los registros o documentos
+        de viaje, cuando esta función esté disponible.
+      </p>
+
+      <h3>Notificaciones</h3>
+      <p>
+        Si existen recordatorios o avisos de actividades, puede
+        solicitar permiso para mostrar notificaciones.
+      </p>
+
+      <p>
+        Los permisos se utilizan para las funciones correspondientes
+        y pueden administrarse desde la configuración del dispositivo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Servicios de terceros y conexión a Internet</h2>
+
+      <p>
+        Algunas funciones podrían depender de servicios externos,
+        dependiendo de las integraciones disponibles en la versión
+        instalada.
+      </p>
+
+      <p>Estos servicios podrían incluir:</p>
+
+      <ul>
+        <li>Google Play para la distribución de la aplicación.</li>
+        <li>Servicios de almacenamiento o copias de seguridad.</li>
+        <li>Proveedores de mapas o información geográfica.</li>
+        <li>Servicios externos de consulta de vuelos u hoteles.</li>
+        <li>Aplicaciones seleccionadas por el usuario para compartir archivos.</li>
+      </ul>
+
+      <p>
+        Cada proveedor externo es responsable de sus propias
+        prácticas de privacidad y condiciones de servicio.
+      </p>
+
+      <p>
+        Política de privacidad de Google:
+        <a href="https://policies.google.com/privacy"
+           target="_blank" rel="noopener noreferrer">
+          https://policies.google.com/privacy
+        </a>
+      </p>
+
+      <div class="notice">
+        Los proveedores concretos deberán identificarse si se
+        integran directamente en la aplicación y reciben información.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>10. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa los datos personales ni la
+        información de viaje de los usuarios.
+      </p>
+
+      <p>
+        La información podrá comunicarse a terceros cuando el
+        usuario decida compartir documentos o utilizar servicios
+        externos, cuando exista una integración tecnológica
+        que lo requiera o cuando exista una obligación legal aplicable.
+      </p>
+
+      <p>
+        No se deberá realizar una transferencia de información
+        distinta de las finalidades descritas sin contar con
+        la base legal o autorización que corresponda.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas y organizativas
+        razonables para proteger la información relacionada
+        con TripPlanner.
+      </p>
+
+      <p>
+        Sin embargo, ningún sistema digital puede garantizar
+        seguridad absoluta.
+      </p>
+
+      <p>
+        Recomendamos utilizar bloqueo de pantalla, PIN,
+        contraseña o autenticación biométrica en el dispositivo,
+        especialmente cuando se almacenan documentos de viaje.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Publicidad y seguimiento</h2>
+
+      <p>
+        TripPlanner se presenta como una aplicación orientada
+        a la organización de viajes desde el propio dispositivo.
+      </p>
+
+      <p>
+        Si la versión publicada no incorpora publicidad, no se
+        mostrarán anuncios integrados en la experiencia de uso.
+      </p>
+
+      <p>
+        Cualquier herramienta de analítica, diagnóstico,
+        medición o seguimiento que se incorpore deberá declararse
+        conforme a los datos que recopile.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>13. Privacidad de menores de edad</h2>
+
+      <p>
+        TripPlanner es una herramienta de organización de viajes
+        de uso general. No está diseñada para recopilar
+        deliberadamente información personal de menores de edad.
+      </p>
+
+      <p>
+        Cuando resulte aplicable, el tratamiento de datos
+        personales de menores deberá realizarse conforme a
+        la legislación correspondiente y con las autorizaciones
+        necesarias.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Conservación y eliminación de datos</h2>
+
+      <p>
+        La información podrá conservarse durante el tiempo necesario
+        para proporcionar las funciones de organización de viajes
+        solicitadas por el usuario.
+      </p>
+
+      <p>
+        Los datos almacenados localmente podrán eliminarse mediante
+        las opciones disponibles en la aplicación o desde las
+        herramientas de administración de Android.
+      </p>
+
+      <p>
+        La desinstalación de la aplicación puede eliminar información
+        local, pero no necesariamente los documentos exportados,
+        compartidos o almacenados en ubicaciones independientes
+        o copias de seguridad.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así como
+        los demás derechos reconocidos por la legislación mexicana
+        aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el tratamiento
+        de datos personales, puedes contactar a AVG Web:
+      </p>
+
+      <a href="mailto:contacto@alejandrovilchisgil.online">
+        contacto@alejandrovilchisgil.online
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>16. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad para
+        reflejar cambios en las funcionalidades de TripPlanner,
+        nuevas integraciones tecnológicas o modificaciones
+        en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma página,
+        indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>17. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes relacionadas
+        con este Aviso de Privacidad o con el tratamiento de
+        información en TripPlanner, puedes contactar al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p>Ciudad de México, México</p>
+
+      <p>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>TripPlanner</strong><br>
+    Cada viaje, perfectamente organizado.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
