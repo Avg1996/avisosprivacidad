@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4932d5">
+
+  <title>Aviso de Privacidad | SubManager</title>
+
+  <style>
+    :root {
+      --purple: #5838df;
+      --purple-dark: #3925a8;
+      --purple-light: #8060ee;
+      --lavender: #e9e2ff;
+      --text: #414054;
+      --muted: #77758b;
+      --background: #f6f4fc;
+      --white: #ffffff;
+      --green: #27c9a2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.7;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 22px 85px;
+      color: white;
+      background:
+        radial-gradient(circle at 90% 30%, #8060ee 0, transparent 34%),
+        radial-gradient(circle at 10% 100%, #4932d5 0, transparent 45%),
+        linear-gradient(120deg, #4331c7, #6237df 65%, #5030c5);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff0c;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 350px;
+      height: 350px;
+      right: -100px;
+      top: -180px;
+    }
+
+    .hero::after {
+      width: 300px;
+      height: 300px;
+      left: -150px;
+      bottom: -220px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      margin-bottom: 30px;
+    }
+
+    .brand-icon {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      border-radius: 19px;
+      color: white;
+      font-size: 38px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #9271f3, #6544df);
+      box-shadow: 0 8px 25px #27147c40;
+    }
+
+    .brand-name {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+    }
+
+    .brand-subtitle {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-top: 2px;
+      font-weight: bold;
+      color: #e8deff;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 53px);
+      line-height: 1.12;
+      margin: 0 0 15px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: #d8c9ff;
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: 17px;
+      color: #eeeaff;
+      margin: 0;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: #ffffff20;
+      border: 1px solid #ffffff30;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.highlight {
+      background: #d9caff;
+      color: #3925a8;
+      border-color: #d9caff;
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 7px 15px;
+      border-radius: 30px;
+      background: #ffffff20;
+      font-size: 13px;
+      color: #eeeaff;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -40px auto 55px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      background: white;
+      border-left: 5px solid var(--purple-light);
+      border-radius: 17px;
+      padding: 25px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px #35208012;
+    }
+
+    .intro strong {
+      color: var(--purple);
+    }
+
+    .card {
+      background: var(--white);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      border: 1px solid #e9e4f5;
+      box-shadow: 0 8px 25px #35208009;
+    }
+
+    .card h2 {
+      color: var(--purple);
+      font-size: 21px;
+      line-height: 1.35;
+      margin: 0 0 14px;
+    }
+
+    .card h3 {
+      color: var(--purple-dark);
+      font-size: 16px;
+      margin: 20px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 22px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .notice {
+      background: #f1edff;
+      border-left: 4px solid var(--purple-light);
+      border-radius: 10px;
+      padding: 17px 20px;
+      margin-top: 16px;
+    }
+
+    .notice strong {
+      color: var(--purple-dark);
+    }
+
+    .warning {
+      background: #fff4ed;
+      border-left-color: #f0a27e;
+    }
+
+    .warning strong {
+      color: #a65334;
+    }
+
+    a {
+      color: var(--purple);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #2d206f;
+      color: #d8d0f4;
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #c8b5ff;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 45px 20px 75px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .brand-name {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <div>
+          <div class="brand-name">SubManager</div>
+          <span class="brand-subtitle">GESTOR DE SUSCRIPCIONES</span>
+        </div>
+      </div>
+
+      <h1>
+        Tus suscripciones,<br>
+        <span>tu información protegida.</span>
+      </h1>
+
+      <p>
+        Controla tus gastos recurrentes, administra renovaciones
+        y organiza tus pagos con información transparente
+        sobre tu privacidad.
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag highlight">Sin conexión</span>
+        <span class="tag">Sin anuncios</span>
+        <span class="tag">Privacidad</span>
+        <span class="tag">Control de gastos</span>
+        <span class="tag">Alertas</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 4 de diciembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Tu dinero, tus suscripciones y tus datos bajo control.</strong>
+      <p>
+        SubManager te permite organizar tus servicios recurrentes,
+        registrar sus costos y consultar las próximas renovaciones.
+        Este Aviso de Privacidad explica cómo se trata la información
+        utilizada por la aplicación y cuáles son tus derechos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos</h2>
+
+      <p>
+        AVG Web, desarrollador de SubManager, es responsable del
+        tratamiento de los datos personales que, en su caso,
+        sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de SubManager</h2>
+
+      <p>
+        SubManager es una aplicación móvil diseñada para ayudar
+        a los usuarios a administrar suscripciones, controlar
+        gastos recurrentes y mantener un registro de sus próximas
+        fechas de renovación.
+      </p>
+
+      <p>Entre sus principales funcionalidades se encuentran:</p>
+
+      <ul>
+        <li>Registro y administración de suscripciones.</li>
+        <li>Control de gastos mensuales.</li>
+        <li>Consulta de gastos anuales estimados.</li>
+        <li>Registro de precios y monedas.</li>
+        <li>Seguimiento de fechas de renovación.</li>
+        <li>Alertas y recordatorios de próximos pagos.</li>
+        <li>Organización de servicios por categorías.</li>
+        <li>Visualización de suscripciones activas.</li>
+        <li>Administración de preferencias.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        SubManager puede procesar información introducida
+        voluntariamente por el usuario para administrar
+        sus suscripciones.
+      </p>
+
+      <h3>Información de suscripciones</h3>
+
+      <ul>
+        <li>Nombre del servicio o plataforma.</li>
+        <li>Precio de la suscripción.</li>
+        <li>Moneda utilizada.</li>
+        <li>Frecuencia de cobro.</li>
+        <li>Fecha de inicio y próxima renovación.</li>
+        <li>Estado de la suscripción.</li>
+        <li>Categoría o descripción del servicio.</li>
+      </ul>
+
+      <h3>Información financiera introducida por el usuario</h3>
+
+      <ul>
+        <li>Gastos mensuales recurrentes.</li>
+        <li>Estimaciones de gastos anuales.</li>
+        <li>Totales de pagos y presupuestos.</li>
+        <li>Notas relacionadas con los servicios.</li>
+      </ul>
+
+      <h3>Preferencias de la aplicación</h3>
+
+      <ul>
+        <li>Configuraciones de visualización.</li>
+        <li>Preferencias de moneda.</li>
+        <li>Configuración de recordatorios.</li>
+        <li>Preferencias de notificaciones.</li>
+      </ul>
+
+      <div class="notice">
+        <strong>Importante:</strong>
+        SubManager no necesita conocer las contraseñas de las
+        cuentas de los servicios que el usuario registra.
+        Los datos de suscripción se utilizan para organizar
+        la información proporcionada por el propio usuario.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información procesada por SubManager puede utilizarse
+        para las siguientes finalidades:
+      </p>
+
+      <ul>
+        <li>Registrar y administrar suscripciones.</li>
+        <li>Calcular gastos mensuales y anuales.</li>
+        <li>Mostrar fechas de próximas renovaciones.</li>
+        <li>Generar recordatorios de pagos.</li>
+        <li>Organizar servicios por categorías.</li>
+        <li>Mostrar resúmenes de gastos recurrentes.</li>
+        <li>Guardar las preferencias del usuario.</li>
+        <li>Mantener el funcionamiento de la aplicación.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Almacenamiento local y funcionamiento sin conexión</h2>
+
+      <p>
+        SubManager está diseñada para permitir la administración
+        de suscripciones directamente desde el dispositivo,
+        sin requerir una conexión permanente a Internet.
+      </p>
+
+      <p>
+        La información registrada puede almacenarse localmente
+        en el dispositivo, incluyendo nombres de servicios,
+        cantidades, fechas de renovación, categorías y preferencias.
+      </p>
+
+      <p>
+        El almacenamiento local permite consultar y administrar
+        los registros sin conexión, siempre que las funciones
+        correspondientes estén disponibles.
+      </p>
+
+      <div class="notice">
+        <strong>Privacidad:</strong>
+        el funcionamiento local reduce la necesidad de transmitir
+        información a servidores externos. La existencia de copias
+        de seguridad, sincronización o servicios externos dependerá
+        de las funciones realmente implementadas.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6. Recordatorios y notificaciones</h2>
+
+      <p>
+        SubManager puede utilizar notificaciones locales para
+        informar al usuario sobre próximas fechas de renovación,
+        pagos programados o recordatorios configurados.
+      </p>
+
+      <p>
+        Estas notificaciones pueden generarse directamente
+        en el dispositivo, sin necesidad de enviar la información
+        de las suscripciones a un servidor externo.
+      </p>
+
+      <p>
+        El usuario puede administrar los permisos de notificación
+        desde la configuración de Android.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Acceso a cuentas y servicios externos</h2>
+
+      <p>
+        SubManager funciona como una herramienta de registro
+        y organización de suscripciones.
+      </p>
+
+      <p>
+        Los nombres de plataformas o servicios introducidos
+        por el usuario sirven para identificar sus gastos.
+        Esto no significa que SubManager tenga acceso automático
+        a las cuentas personales del usuario en dichas plataformas.
+      </p>
+
+      <p>
+        La aplicación no debe solicitar contraseñas bancarias,
+        credenciales de servicios de streaming ni datos de acceso
+        a cuentas externas para realizar sus funciones de registro.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Permisos del dispositivo</h2>
+
+      <p>
+        Dependiendo de las funciones habilitadas, SubManager
+        puede solicitar determinados permisos de Android.
+      </p>
+
+      <h3>Notificaciones</h3>
+      <p>
+        Para mostrar recordatorios de renovaciones y pagos,
+        cuando esta función esté habilitada.
+      </p>
+
+      <h3>Almacenamiento</h3>
+      <p>
+        Si existen funciones de exportación, importación
+        o respaldo de información, podrían utilizarse los
+        mecanismos de acceso a archivos correspondientes.
+      </p>
+
+      <p>
+        Los permisos se utilizan para las funciones correspondientes
+        y pueden administrarse desde la configuración del dispositivo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Publicidad y seguimiento</h2>
+
+      <p>
+        SubManager se presenta como una aplicación sin publicidad
+        integrada y orientada a ofrecer una experiencia privada.
+      </p>
+
+      <p>
+        No está diseñada para utilizar anuncios comerciales
+        como parte de su funcionamiento.
+      </p>
+
+      <p>
+        Si en futuras versiones se incorporan herramientas
+        de analítica, medición o diagnóstico, se actualizará
+        este aviso para describir la información que puedan tratar.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa los datos personales ni la
+        información financiera introducida en SubManager.
+      </p>
+
+      <p>
+        Si la aplicación permite exportar, compartir o realizar
+        copias de seguridad de los registros, la información
+        podrá salir del entorno local cuando el usuario
+        decida utilizar dichas funciones.
+      </p>
+
+      <p>
+        También podrá comunicarse información cuando exista
+        una obligación legal aplicable.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas y organizativas
+        razonables para proteger la información relacionada
+        con SubManager.
+      </p>
+
+      <p>
+        Sin embargo, ningún sistema digital puede garantizar
+        seguridad absoluta.
+      </p>
+
+      <p>
+        Recomendamos mantener actualizado el dispositivo y utilizar
+        mecanismos de bloqueo de pantalla, PIN, contraseña
+        o autenticación biométrica.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Servicios de terceros</h2>
+
+      <p>
+        La distribución de SubManager puede realizarse mediante
+        Google Play. Dependiendo de las funciones implementadas,
+        podrían intervenir otros servicios tecnológicos.
+      </p>
+
+      <p>
+        Cada proveedor externo es responsable de sus propias
+        prácticas de privacidad y condiciones de servicio.
+      </p>
+
+      <p>
+        Política de privacidad de Google:
+        <a href="https://policies.google.com/privacy"
+           target="_blank" rel="noopener noreferrer">
+          https://policies.google.com/privacy
+        </a>
+      </p>
+
+      <div class="notice">
+        Si se integran herramientas de analítica, diagnóstico,
+        sincronización o copias de seguridad, deberán identificarse
+        y describirse en este apartado.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>13. Privacidad de menores de edad</h2>
+
+      <p>
+        SubManager es una herramienta de administración de
+        suscripciones y gastos recurrentes de uso general.
+        No está diseñada para recopilar deliberadamente
+        información personal de menores de edad.
+      </p>
+
+      <p>
+        Cuando resulte aplicable, el tratamiento de datos personales
+        de menores deberá realizarse conforme a la legislación
+        correspondiente y con las autorizaciones necesarias.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Conservación y eliminación de datos</h2>
+
+      <p>
+        La información podrá conservarse en el dispositivo
+        mientras el usuario mantenga sus registros en la aplicación.
+      </p>
+
+      <p>
+        Los datos podrán eliminarse mediante las opciones
+        disponibles dentro de SubManager o desde las herramientas
+        de administración de aplicaciones de Android.
+      </p>
+
+      <p>
+        La desinstalación puede eliminar información local,
+        pero no necesariamente los datos incluidos en copias
+        de seguridad o archivos exportados a otras ubicaciones.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así como
+        los demás derechos reconocidos por la legislación mexicana
+        aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el tratamiento
+        de datos personales, puedes contactar a AVG Web:
+      </p>
+
+      <a href="mailto:contacto@alejandrovilchisgil.online">
+        contacto@alejandrovilchisgil.online
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>16. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad para
+        reflejar cambios en las funcionalidades de SubManager,
+        nuevas integraciones tecnológicas o modificaciones
+        en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma página,
+        indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>17. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes relacionadas
+        con este Aviso de Privacidad o con el tratamiento de
+        información en SubManager, puedes contactar al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p>Ciudad de México, México</p>
+
+      <p>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>SubManager</strong><br>
+    Tus suscripciones, bajo control.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
