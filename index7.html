@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a1008">
+
+  <title>Aviso de Privacidad | SafeVault</title>
+
+  <style>
+    :root {
+      --background: #080d08;
+      --surface: #111a10;
+      --surface-light: #182317;
+      --lime: #c5ff36;
+      --lime-dark: #91c91e;
+      --text: #e9f0e5;
+      --muted: #a3b09e;
+      --border: #293a22;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.75;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 22px 90px;
+      background:
+        radial-gradient(circle at 90% 20%, #354b19 0, transparent 35%),
+        radial-gradient(circle at 10% 100%, #102515 0, transparent 45%),
+        linear-gradient(120deg, #080d08, #101a0c 65%, #0c1409);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid #c5ff3630;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 430px;
+      height: 430px;
+      right: -100px;
+      top: -180px;
+    }
+
+    .hero::after {
+      width: 540px;
+      height: 540px;
+      right: -150px;
+      top: -235px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 35px;
+    }
+
+    .brand-icon {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      border-radius: 19px;
+      color: #101a08;
+      font-size: 34px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #dcff78, #a8ed24);
+      box-shadow: 0 8px 28px #a8ed2430;
+    }
+
+    .brand-name {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+      color: white;
+    }
+
+    .brand-subtitle {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-top: 3px;
+      font-weight: bold;
+      color: var(--lime);
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 54px);
+      line-height: 1.12;
+      margin: 0 0 20px;
+      font-weight: 900;
+      letter-spacing: -1.2px;
+    }
+
+    .hero h1 span {
+      color: var(--lime);
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: 18px;
+      color: #b9c5b2;
+      margin: 0;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 30px;
+      border: 1px solid #c5ff3670;
+      color: #e3f7c1;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.highlight {
+      background: var(--lime);
+      color: #101908;
+      border-color: var(--lime);
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 7px 15px;
+      border-radius: 30px;
+      background: #ffffff0c;
+      border: 1px solid #ffffff20;
+      font-size: 13px;
+      color: #c5d0bf;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -42px auto 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--lime);
+      border-radius: 17px;
+      padding: 25px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 35px #00000030;
+    }
+
+    .intro strong {
+      color: var(--lime);
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 25px #00000020;
+    }
+
+    .card h2 {
+      color: var(--lime);
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 0 0 15px;
+    }
+
+    .card h3 {
+      color: #d8f6a2;
+      font-size: 16px;
+      margin: 22px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 23px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 9px;
+    }
+
+    .notice {
+      background: #1b2914;
+      border: 1px solid #526d2b;
+      border-left: 4px solid var(--lime);
+      border-radius: 11px;
+      padding: 17px 20px;
+      margin-top: 18px;
+      color: #dce8d3;
+    }
+
+    .notice strong {
+      color: var(--lime);
+    }
+
+    .warning {
+      background: #2a2110;
+      border-color: #71552b;
+      border-left-color: #eab75d;
+    }
+
+    .warning strong {
+      color: #ffd58a;
+    }
+
+    a {
+      color: var(--lime);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #050805;
+      border-top: 1px solid var(--border);
+      color: #aab6a2;
+      text-align: center;
+      padding: 38px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--lime);
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 20px 75px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .brand-name {
+        font-size: 23px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">⬟</div>
+        <div>
+          <div class="brand-name">SafeVault</div>
+          <span class="brand-subtitle">GESTOR DE CONTRASEÑAS</span>
+        </div>
+      </div>
+
+      <h1>
+        Tus contraseñas,<br>
+        <span>solo tuyas.</span>
+      </h1>
+
+      <p>
+        Tu información protegida mediante cifrado en el dispositivo.
+        Conoce cómo SafeVault maneja tus datos y protege tu privacidad.
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag highlight">AES-256-GCM</span>
+        <span class="tag">Biometría</span>
+        <span class="tag">100 % local</span>
+        <span class="tag">Sin nube</span>
+        <span class="tag">Sin anuncios</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 6 de diciembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Tu seguridad comienza con tu privacidad.</strong>
+      <p>
+        SafeVault es una aplicación diseñada para almacenar y
+        administrar contraseñas y credenciales personales desde
+        el propio dispositivo. Este Aviso de Privacidad explica
+        qué información se maneja, cómo se protege y cuáles son
+        los derechos de los usuarios.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos</h2>
+
+      <p>
+        AVG Web, desarrollador de SafeVault, es responsable del
+        tratamiento de los datos personales que, en su caso,
+        sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de SafeVault</h2>
+
+      <p>
+        SafeVault es una aplicación móvil que permite guardar,
+        organizar y consultar contraseñas y credenciales
+        personales mediante una bóveda protegida.
+      </p>
+
+      <p>Entre sus principales funcionalidades se encuentran:</p>
+
+      <ul>
+        <li>Almacenamiento de contraseñas y credenciales.</li>
+        <li>Organización de registros por categorías.</li>
+        <li>Búsqueda de contraseñas guardadas.</li>
+        <li>Generador de contraseñas seguras.</li>
+        <li>Autenticación biométrica, cuando esté disponible.</li>
+        <li>Indicadores de seguridad de la bóveda.</li>
+        <li>Administración de registros guardados.</li>
+        <li>Funcionamiento sin conexión a Internet.</li>
+        <li>Almacenamiento local en el dispositivo.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede almacenar la aplicación</h2>
+
+      <p>
+        SafeVault puede almacenar información que el usuario
+        introduce voluntariamente para administrar sus credenciales.
+      </p>
+
+      <h3>Datos de acceso</h3>
+
+      <ul>
+        <li>Nombres de usuario.</li>
+        <li>Direcciones de correo electrónico asociadas a cuentas.</li>
+        <li>Contraseñas.</li>
+        <li>Nombres de servicios y plataformas.</li>
+        <li>Direcciones web relacionadas con las cuentas.</li>
+      </ul>
+
+      <h3>Información de organización</h3>
+
+      <ul>
+        <li>Categorías de contraseñas.</li>
+        <li>Etiquetas y nombres personalizados.</li>
+        <li>Notas que el usuario decida guardar.</li>
+        <li>Preferencias de la aplicación.</li>
+      </ul>
+
+      <h3>Datos de autenticación</h3>
+
+      <p>
+        La aplicación puede utilizar mecanismos de autenticación
+        biométrica disponibles en Android para facilitar el acceso
+        a la bóveda.
+      </p>
+
+      <div class="notice warning">
+        <strong>Información confidencial:</strong>
+        las contraseñas y credenciales almacenadas son datos
+        altamente sensibles. El usuario debe proteger su dispositivo
+        y evitar compartir sus claves de acceso.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información almacenada en SafeVault se utiliza
+        exclusivamente para proporcionar las funcionalidades
+        de administración de credenciales solicitadas por el usuario.
+      </p>
+
+      <ul>
+        <li>Guardar contraseñas y nombres de usuario.</li>
+        <li>Organizar credenciales por categorías.</li>
+        <li>Facilitar la búsqueda de registros.</li>
+        <li>Generar contraseñas nuevas.</li>
+        <li>Proteger el acceso a la bóveda.</li>
+        <li>Mostrar información sobre la seguridad de los registros.</li>
+        <li>Conservar las preferencias de funcionamiento.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Cifrado y protección de la información</h2>
+
+      <p>
+        SafeVault está diseñada para proteger las credenciales
+        almacenadas mediante mecanismos de cifrado.
+      </p>
+
+      <p>
+        La aplicación indica el uso de AES-256-GCM para proteger
+        la información de la bóveda en el dispositivo.
+      </p>
+
+      <p>
+        Este mecanismo proporciona confidencialidad e integridad
+        criptográfica cuando se implementa correctamente y se
+        utilizan claves, vectores de inicialización y parámetros
+        de seguridad adecuados.
+      </p>
+
+      <div class="notice">
+        <strong>Protección local:</strong>
+        el propósito de este diseño es mantener las credenciales
+        bajo el control del usuario, sin depender de un servidor
+        externo para consultar la bóveda.
+      </div>
+
+      <p>
+        La seguridad efectiva también depende de la protección
+        de las claves criptográficas, del sistema operativo,
+        del dispositivo y de la implementación técnica.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Almacenamiento local y ausencia de servicios en la nube</h2>
+
+      <p>
+        SafeVault está diseñada para almacenar la información
+        de la bóveda directamente en el dispositivo del usuario.
+      </p>
+
+      <p>
+        Las contraseñas y credenciales no necesitan transmitirse
+        a servidores externos para que las funciones principales
+        de almacenamiento, búsqueda y consulta estén disponibles.
+      </p>
+
+      <p>
+        La aplicación se presenta como una herramienta sin
+        almacenamiento de contraseñas en la nube y sin necesidad
+        de conexión a Internet.
+      </p>
+
+      <div class="notice warning">
+        <strong>Importante:</strong>
+        el almacenamiento local no garantiza por sí solo que
+        los datos estén excluidos de todas las copias de seguridad
+        del sistema operativo. Es necesario revisar la configuración
+        de Android y las reglas de respaldo de la aplicación.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>7. Autenticación biométrica</h2>
+
+      <p>
+        SafeVault puede ofrecer acceso mediante mecanismos
+        biométricos compatibles con Android, como huella digital
+        o reconocimiento facial.
+      </p>
+
+      <p>
+        La autenticación se realiza mediante los mecanismos
+        proporcionados por el sistema operativo y el hardware
+        compatible del dispositivo.
+      </p>
+
+      <p>
+        SafeVault no necesita almacenar directamente las huellas
+        digitales ni las plantillas biométricas del usuario.
+        La validación biométrica corresponde al sistema de Android.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Generador de contraseñas</h2>
+
+      <p>
+        La herramienta de generación permite crear contraseñas
+        nuevas mediante las opciones disponibles en la aplicación.
+      </p>
+
+      <p>
+        Las contraseñas generadas pueden ser copiadas o guardadas
+        por decisión del usuario.
+      </p>
+
+      <p>
+        Si el usuario decide guardar una contraseña generada,
+        esta podrá formar parte de la información cifrada
+        de su bóveda.
+      </p>
+
+      <p>
+        El usuario es responsable de utilizar contraseñas
+        únicas y mantener protegidas sus credenciales.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Permisos del dispositivo</h2>
+
+      <p>
+        SafeVault está diseñada para funcionar sin permisos
+        de Internet, de acuerdo con las características
+        anunciadas de la aplicación.
+      </p>
+
+      <p>
+        Dependiendo de la implementación, puede utilizar
+        mecanismos del sistema operativo para:
+      </p>
+
+      <ul>
+        <li>Solicitar autenticación biométrica.</li>
+        <li>Acceder a funciones seguras del dispositivo.</li>
+        <li>Copiar contraseñas al portapapeles, si está habilitado.</li>
+        <li>Administrar preferencias locales.</li>
+      </ul>
+
+      <p>
+        La aplicación no debe solicitar permisos que no sean
+        necesarios para sus funcionalidades.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa las contraseñas, credenciales
+        ni la información almacenada en SafeVault.
+      </p>
+
+      <p>
+        De acuerdo con el diseño local anunciado, las credenciales
+        no se envían a AVG Web ni a servidores externos para
+        proporcionar las funciones principales de la bóveda.
+      </p>
+
+      <p>
+        Si el usuario utiliza funciones externas del dispositivo,
+        como compartir texto, copiar información o realizar
+        respaldos, el tratamiento posterior dependerá del
+        servicio o aplicación seleccionada.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Publicidad, analítica y seguimiento</h2>
+
+      <p>
+        SafeVault se presenta como una aplicación sin publicidad
+        integrada y sin necesidad de conexión a Internet.
+      </p>
+
+      <p>
+        No está diseñada para utilizar redes publicitarias
+        ni transmitir credenciales para fines comerciales.
+      </p>
+
+      <p>
+        Si se incorporan herramientas de diagnóstico o medición
+        en futuras versiones, este aviso será actualizado para
+        describir su funcionamiento y los datos que puedan tratar.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Responsabilidades del usuario</h2>
+
+      <p>
+        El usuario es responsable de mantener protegidos
+        su dispositivo y los mecanismos de acceso a SafeVault.
+      </p>
+
+      <ul>
+        <li>Utilizar un bloqueo de pantalla seguro.</li>
+        <li>No compartir su PIN o contraseña maestra.</li>
+        <li>Mantener actualizado el sistema operativo.</li>
+        <li>Evitar instalar aplicaciones de procedencia desconocida.</li>
+        <li>Proteger cualquier copia o exportación de la bóveda.</li>
+        <li>No almacenar información que no desee conservar.</li>
+      </ul>
+
+      <div class="notice warning">
+        <strong>Advertencia:</strong>
+        si la aplicación utiliza una contraseña maestra y esta
+        se pierde, la recuperación de la información cifrada
+        podría no ser posible. Antes de utilizar la bóveda,
+        revisa las opciones de respaldo disponibles.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>13. Seguridad y limitaciones</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas y organizativas
+        razonables para proteger la aplicación y la información
+        almacenada.
+      </p>
+
+      <p>
+        Sin embargo, ningún sistema digital puede garantizar
+        seguridad absoluta.
+      </p>
+
+      <p>
+        La protección también depende de la integridad del
+        dispositivo, de la seguridad de Android y de las
+        prácticas del usuario.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Privacidad de menores de edad</h2>
+
+      <p>
+        SafeVault es una herramienta de administración de
+        contraseñas de uso general. No está diseñada para
+        recopilar deliberadamente información personal
+        de menores de edad.
+      </p>
+
+      <p>
+        Cuando resulte aplicable, el tratamiento de datos
+        personales de menores deberá realizarse conforme
+        a la legislación correspondiente y con las
+        autorizaciones necesarias.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Conservación y eliminación de datos</h2>
+
+      <p>
+        La información de la bóveda permanece almacenada
+        en el dispositivo mientras el usuario mantenga
+        sus registros en la aplicación.
+      </p>
+
+      <p>
+        El usuario podrá eliminar individualmente sus registros
+        o utilizar las opciones disponibles para borrar
+        la información almacenada.
+      </p>
+
+      <p>
+        La desinstalación de SafeVault puede eliminar los datos
+        locales de la aplicación, aunque podrían permanecer
+        copias de seguridad del sistema operativo o archivos
+        exportados previamente.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>16. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así como
+        los demás derechos reconocidos por la legislación
+        mexicana aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el
+        tratamiento de datos personales, puedes contactar
+        a AVG Web:
+      </p>
+
+      <a href="mailto:contacto@alejandrovilchisgil.online">
+        contacto@alejandrovilchisgil.online
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>17. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad
+        para reflejar cambios en las funcionalidades de
+        SafeVault, mecanismos de seguridad o modificaciones
+        en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma
+        página, indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>18. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes relacionadas
+        con este Aviso de Privacidad o con el tratamiento
+        de información en SafeVault, puedes contactar
+        al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p>Ciudad de México, México</p>
+
+      <p>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>SAFEVAULT</strong><br>
+    Tus contraseñas, solo tuyas.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
