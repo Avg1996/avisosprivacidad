@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0b20">
+
+  <title>Aviso de Privacidad | Cuenta Regresiva</title>
+
+  <style>
+    :root {
+      --bg: #0b0a1b;
+      --surface: #15142e;
+      --surface-light: #201e40;
+      --purple: #8970ff;
+      --purple-dark: #6045d9;
+      --turquoise: #4ce8c7;
+      --turquoise-soft: #a0ffe9;
+      --text: #f4f2ff;
+      --muted: #aaa8c5;
+      --border: #302d50;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 22px 95px;
+      background:
+        radial-gradient(circle at 88% 20%, #164c50 0, transparent 35%),
+        radial-gradient(circle at 35% 100%, #30205c 0, transparent 45%),
+        linear-gradient(125deg, #100d27, #171333 60%, #0c202b);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid #4ce8c725;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 430px;
+      height: 430px;
+      right: -110px;
+      top: -180px;
+    }
+
+    .hero::after {
+      width: 560px;
+      height: 560px;
+      right: -175px;
+      top: -245px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .brand-icon {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      color: #09211e;
+      font-size: 34px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #75ffe0, #37cdb7);
+      box-shadow: 0 8px 30px #4ce8c740;
+    }
+
+    .brand-name {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -.8px;
+    }
+
+    .brand-subtitle {
+      display: block;
+      color: var(--turquoise);
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 54px);
+      line-height: 1.13;
+      letter-spacing: -1px;
+      margin: 0 0 18px;
+    }
+
+    .hero h1 span {
+      color: var(--turquoise);
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: #c1bddb;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--text);
+      background: #ffffff12;
+      border: 1px solid #ffffff20;
+    }
+
+    .tag.purple {
+      color: #c6baff;
+      background: #8970ff25;
+      border-color: #8970ff60;
+    }
+
+    .tag.green {
+      color: var(--turquoise);
+      background: #4ce8c720;
+      border-color: #4ce8c760;
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -42px auto 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      padding: 25px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--turquoise);
+      border-radius: 17px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 35px #00000030;
+    }
+
+    .intro strong {
+      color: var(--turquoise);
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 25px #00000020;
+    }
+
+    .card h2 {
+      color: var(--turquoise);
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 0 0 15px;
+    }
+
+    .card h3 {
+      color: #c4b8ff;
+      font-size: 16px;
+      margin: 22px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 23px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 9px;
+    }
+
+    .notice {
+      background: #172b35;
+      border: 1px solid #28616a;
+      border-left: 4px solid var(--turquoise);
+      border-radius: 11px;
+      padding: 17px 20px;
+      margin-top: 18px;
+      color: #d9f4ef;
+    }
+
+    .notice strong {
+      color: var(--turquoise);
+    }
+
+    .warning {
+      background: #2b2419;
+      border-color: #70552d;
+      border-left-color: #e8bd70;
+    }
+
+    .warning strong {
+      color: #ffd58a;
+    }
+
+    a {
+      color: var(--turquoise);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #080715;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 38px 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--turquoise);
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 20px 75px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .brand-name {
+        font-size: 25px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">⌛</div>
+        <div>
+          <div class="brand-name">Cuenta Regresiva</div>
+          <span class="brand-subtitle">CADA MOMENTO CUENTA</span>
+        </div>
+      </div>
+
+      <h1>
+        Los momentos especiales,<br>
+        <span>cada vez más cerca.</span>
+      </h1>
+
+      <p>
+        Organiza tus cuentas regresivas para cumpleaños,
+        vacaciones, bodas y eventos importantes.
+        Conoce cómo se maneja la información que utilizas
+        en la aplicación.
+      </p>
+
+      <div class="tags">
+        <span class="tag purple">Cumpleaños</span>
+        <span class="tag green">Vacaciones</span>
+        <span class="tag purple">Bodas</span>
+        <span class="tag">Eventos</span>
+        <span class="tag green">Cuenta regresiva en vivo</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 8 de diciembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Los momentos importantes merecen privacidad.</strong>
+      <p>
+        Cuenta Regresiva es una aplicación que permite crear
+        y administrar temporizadores para fechas y acontecimientos
+        especiales. Este Aviso de Privacidad explica qué
+        información puede manejarse, con qué finalidad y
+        cómo se protege.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos</h2>
+
+      <p>
+        AVG Web, desarrollador de Cuenta Regresiva, es responsable
+        del tratamiento de los datos personales que, en su caso,
+        sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de la aplicación</h2>
+
+      <p>
+        Cuenta Regresiva es una aplicación móvil diseñada
+        para ayudar a los usuarios a recordar y visualizar
+        cuánto tiempo falta para acontecimientos importantes.
+      </p>
+
+      <p>Entre sus funcionalidades se encuentran:</p>
+
+      <ul>
+        <li>Crear cuentas regresivas personalizadas.</li>
+        <li>Registrar nombres y descripciones de eventos.</li>
+        <li>Establecer fechas y horarios específicos.</li>
+        <li>Consultar días, horas, minutos y segundos restantes.</li>
+        <li>Organizar eventos por categorías.</li>
+        <li>Administrar cumpleaños, bodas y vacaciones.</li>
+        <li>Visualizar próximos acontecimientos.</li>
+        <li>Consultar el tiempo restante de cada evento.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        La aplicación puede almacenar información que el
+        usuario introduce voluntariamente para configurar
+        sus cuentas regresivas.
+      </p>
+
+      <h3>Información de eventos</h3>
+
+      <ul>
+        <li>Nombre del acontecimiento.</li>
+        <li>Descripción personalizada.</li>
+        <li>Fecha del evento.</li>
+        <li>Hora de inicio o celebración.</li>
+        <li>Categoría del acontecimiento.</li>
+        <li>Preferencias de visualización.</li>
+      </ul>
+
+      <h3>Información de organización</h3>
+
+      <ul>
+        <li>Lista de eventos creados.</li>
+        <li>Orden de las cuentas regresivas.</li>
+        <li>Configuraciones de cada evento.</li>
+        <li>Preferencias de la aplicación.</li>
+      </ul>
+
+      <h3>Información adicional</h3>
+
+      <p>
+        Si la aplicación incorpora opciones para agregar
+        imágenes, notas o recordatorios, la información
+        correspondiente será procesada para proporcionar
+        esas funciones.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información se utiliza para proporcionar las
+        funciones de creación y administración de cuentas
+        regresivas.
+      </p>
+
+      <ul>
+        <li>Crear temporizadores personalizados.</li>
+        <li>Calcular el tiempo restante para cada evento.</li>
+        <li>Mostrar fechas y horarios importantes.</li>
+        <li>Organizar acontecimientos por categorías.</li>
+        <li>Actualizar los contadores en tiempo real.</li>
+        <li>Conservar las configuraciones del usuario.</li>
+        <li>Facilitar la consulta de próximos eventos.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Almacenamiento de la información</h2>
+
+      <p>
+        La información de los eventos se almacena de acuerdo
+        con la arquitectura y configuración de la aplicación.
+        Si se utiliza almacenamiento local, los registros
+        permanecen en el dispositivo del usuario.
+      </p>
+
+      <p>
+        Los datos necesarios para calcular las cuentas
+        regresivas permiten mostrar el tiempo restante
+        sin que sea necesario consultar un servidor externo
+        en cada actualización del contador.
+      </p>
+
+      <div class="notice">
+        <strong>Control de tus eventos:</strong>
+        el usuario puede administrar y eliminar los
+        acontecimientos que haya registrado mediante
+        las opciones disponibles en la aplicación.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6. Fechas, horarios y cuentas regresivas</h2>
+
+      <p>
+        Para calcular correctamente el tiempo restante,
+        la aplicación utiliza las fechas y horarios
+        proporcionados por el usuario.
+      </p>
+
+      <p>
+        Los resultados pueden depender de la zona horaria,
+        la configuración regional y el reloj del dispositivo.
+      </p>
+
+      <p>
+        El usuario es responsable de verificar que las
+        fechas y horas registradas correspondan al evento
+        que desea recordar.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Notificaciones y recordatorios</h2>
+
+      <p>
+        Si la versión de Cuenta Regresiva incluye notificaciones,
+        estas podrán utilizarse para avisar al usuario sobre
+        acontecimientos próximos o fechas importantes.
+      </p>
+
+      <p>
+        Las notificaciones podrán programarse mediante
+        los mecanismos disponibles en Android y estarán
+        sujetas a los permisos concedidos por el usuario.
+      </p>
+
+      <p>
+        El usuario puede administrar o desactivar los
+        permisos de notificación desde la configuración
+        del dispositivo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Permisos del dispositivo</h2>
+
+      <p>
+        La aplicación podrá utilizar los permisos necesarios
+        para sus funciones, dependiendo de las características
+        habilitadas en cada versión.
+      </p>
+
+      <ul>
+        <li>Notificaciones, si están disponibles.</li>
+        <li>Alarmas y programación de recordatorios, cuando proceda.</li>
+        <li>Acceso a imágenes, únicamente si existe una función que lo requiera.</li>
+      </ul>
+
+      <p>
+        Los permisos deben utilizarse exclusivamente para
+        proporcionar las funcionalidades correspondientes.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Cuentas de usuario y registro</h2>
+
+      <p>
+        Si la aplicación permite utilizar sus funciones
+        principales sin crear una cuenta, no será necesario
+        proporcionar credenciales de registro para utilizarla.
+      </p>
+
+      <p>
+        Cualquier función futura que requiera una cuenta,
+        sincronización o identificación del usuario deberá
+        informarse de manera transparente en una actualización
+        de este aviso.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Publicidad y analítica</h2>
+
+      <p>
+        La aplicación no debe utilizar la información de
+        los eventos para fines publicitarios ajenos a su
+        funcionamiento.
+      </p>
+
+      <p>
+        Si se incorporan herramientas de analítica,
+        diagnóstico o medición en futuras versiones,
+        este aviso será actualizado para explicar qué
+        información procesan y con qué finalidad.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa los datos personales
+        ni la información de los eventos registrados
+        por los usuarios.
+      </p>
+
+      <p>
+        Cuando existan funciones de almacenamiento local,
+        la información no necesitará transmitirse a
+        servidores externos para calcular el tiempo
+        restante de una cuenta regresiva.
+      </p>
+
+      <p>
+        Si el usuario decide compartir información mediante
+        otras aplicaciones o servicios del dispositivo,
+        el tratamiento posterior dependerá de los servicios
+        seleccionados.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas
+        y organizativas razonables para proteger la
+        información gestionada por la aplicación.
+      </p>
+
+      <p>
+        Sin embargo, ningún sistema digital puede garantizar
+        seguridad absoluta.
+      </p>
+
+      <p>
+        Se recomienda mantener actualizado el dispositivo,
+        utilizar mecanismos de bloqueo de pantalla y
+        evitar instalar aplicaciones de procedencia
+        desconocida.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>13. Conservación y eliminación de datos</h2>
+
+      <p>
+        La información podrá conservarse durante el tiempo
+        que el usuario mantenga sus eventos registrados
+        en la aplicación.
+      </p>
+
+      <p>
+        El usuario podrá eliminar los acontecimientos
+        mediante las opciones disponibles en Cuenta Regresiva.
+      </p>
+
+      <p>
+        La desinstalación de la aplicación puede eliminar
+        los datos locales, aunque podrían permanecer copias
+        de seguridad administradas por el sistema operativo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Privacidad de menores de edad</h2>
+
+      <p>
+        Cuenta Regresiva es una herramienta de organización
+        de fechas y acontecimientos de uso general.
+        No está diseñada para recopilar deliberadamente
+        información personal de menores de edad.
+      </p>
+
+      <p>
+        Cuando resulte aplicable, el tratamiento de datos
+        personales de menores deberá realizarse conforme
+        a la legislación correspondiente y con las
+        autorizaciones necesarias.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así
+        como los demás derechos reconocidos por la legislación
+        mexicana aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el
+        tratamiento de datos personales, puedes contactar
+        a AVG Web:
+      </p>
+
+      <a href="mailto:contacto@alejandrovilchisgil.online">
+        contacto@alejandrovilchisgil.online
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>16. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad
+        para reflejar cambios en las funcionalidades de
+        Cuenta Regresiva, nuevas integraciones tecnológicas
+        o modificaciones en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma
+        página, indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>17. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes
+        relacionadas con este Aviso de Privacidad o con
+        el tratamiento de información en Cuenta Regresiva,
+        puedes contactar al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p>Ciudad de México, México</p>
+
+      <p>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>CUENTA REGRESIVA</strong><br>
+    Nunca pierdas de vista lo que más esperas.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
