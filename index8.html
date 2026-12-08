@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d20">
+  <title>Aviso de Privacidad | Pulso</title>
+
+  <style>
+    :root {
+      --bg: #0d0b18;
+      --surface: #171427;
+      --surface-light: #211c39;
+      --purple: #9270ff;
+      --purple-dark: #6545df;
+      --blue: #55a9ff;
+      --turquoise: #43dfc3;
+      --orange: #ff927e;
+      --text: #f1efff;
+      --muted: #aaa5c3;
+      --border: #30294a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 22px 95px;
+      background:
+        radial-gradient(circle at 10% 10%, #38266e 0, transparent 38%),
+        radial-gradient(circle at 95% 90%, #063d3c 0, transparent 38%),
+        linear-gradient(125deg, #17112d, #100e1c 65%, #101b20);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .16;
+      pointer-events: none;
+      background-image: radial-gradient(#b8a5ff 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .brand-icon {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      font-size: 35px;
+      font-weight: 900;
+      color: white;
+      background: linear-gradient(135deg, #9270ff, #26c9c0);
+      box-shadow: 0 8px 30px #7255e850;
+    }
+
+    .brand-name {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand-subtitle {
+      display: block;
+      color: var(--turquoise);
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 54px);
+      line-height: 1.13;
+      letter-spacing: -1px;
+      margin: 0 0 18px;
+    }
+
+    .hero h1 span {
+      color: var(--purple);
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: #c0bad7;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--text);
+      background: #ffffff12;
+      border: 1px solid #ffffff20;
+    }
+
+    .tag.purple {
+      color: #c5b3ff;
+      background: #7653dc30;
+      border-color: #9270ff50;
+    }
+
+    .tag.green {
+      color: var(--turquoise);
+      background: #28c8ad20;
+      border-color: #43dfc350;
+    }
+
+    .tag.orange {
+      color: var(--orange);
+      background: #ff927e20;
+      border-color: #ff927e50;
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -42px auto 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      padding: 25px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--purple);
+      border-radius: 17px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 35px #00000030;
+    }
+
+    .intro strong {
+      color: var(--purple);
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 25px #00000020;
+    }
+
+    .card h2 {
+      color: var(--purple);
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 0 0 15px;
+    }
+
+    .card h3 {
+      color: var(--turquoise);
+      font-size: 16px;
+      margin: 22px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 23px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 9px;
+    }
+
+    .notice {
+      background: #24203d;
+      border: 1px solid #514477;
+      border-left: 4px solid var(--purple);
+      border-radius: 11px;
+      padding: 17px 20px;
+      margin-top: 18px;
+      color: #ded9f4;
+    }
+
+    .notice strong {
+      color: #c5b3ff;
+    }
+
+    .notice.green {
+      background: #102c29;
+      border-color: #286b60;
+      border-left-color: var(--turquoise);
+    }
+
+    .notice.green strong {
+      color: var(--turquoise);
+    }
+
+    a {
+      color: var(--turquoise);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #080711;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 38px 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--purple);
+      font-size: 16px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 20px 75px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .brand-name {
+        font-size: 29px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">∿</div>
+        <div>
+          <div class="brand-name">pulso</div>
+          <span class="brand-subtitle">TU DÍA, EN EQUILIBRIO</span>
+        </div>
+      </div>
+
+      <h1>
+        Tu día, tus metas,<br>
+        <span>tu propio ritmo.</span>
+      </h1>
+
+      <p>
+        Organiza tus tareas, administra recordatorios y
+        alcanza tus objetivos. Conoce cómo Pulso protege
+        la información que utilizas en la aplicación.
+      </p>
+
+      <div class="tags">
+        <span class="tag purple">Tareas</span>
+        <span class="tag green">Objetivos</span>
+        <span class="tag orange">Progreso</span>
+        <span class="tag">Sin anuncios</span>
+        <span class="tag">Sin cuentas</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 8 de diciembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Tu productividad es personal. Tus datos también.</strong>
+      <p>
+        Pulso es una aplicación de organización personal que
+        permite administrar tareas, recordatorios y objetivos,
+        consultar estadísticas y dar seguimiento al progreso.
+        Este Aviso de Privacidad explica qué información se
+        utiliza y cómo se protege.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos</h2>
+
+      <p>
+        AVG Web, desarrollador de Pulso, es responsable del
+        tratamiento de los datos personales que, en su caso,
+        sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de Pulso</h2>
+
+      <p>
+        Pulso es una aplicación móvil diseñada para ayudar
+        a los usuarios a organizar sus actividades, establecer
+        objetivos y realizar un seguimiento de su progreso.
+      </p>
+
+      <p>Sus principales funcionalidades incluyen:</p>
+
+      <ul>
+        <li>Creación y administración de tareas.</li>
+        <li>Programación de fechas y horarios.</li>
+        <li>Recordatorios de actividades pendientes.</li>
+        <li>Organización de tareas por categorías.</li>
+        <li>Creación y seguimiento de objetivos personales.</li>
+        <li>Estadísticas de actividades completadas.</li>
+        <li>Seguimiento de rachas de productividad.</li>
+        <li>Visualización del progreso personal.</li>
+        <li>Historial de actividades.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        Pulso puede almacenar información que el usuario
+        introduce voluntariamente para organizar sus actividades.
+      </p>
+
+      <h3>Información de tareas</h3>
+
+      <ul>
+        <li>Títulos y descripciones de tareas.</li>
+        <li>Fechas y horarios programados.</li>
+        <li>Estados de las actividades.</li>
+        <li>Categorías y prioridades.</li>
+        <li>Notas asociadas a las tareas.</li>
+      </ul>
+
+      <h3>Información de objetivos</h3>
+
+      <ul>
+        <li>Nombre y descripción de objetivos.</li>
+        <li>Fechas de inicio y finalización.</li>
+        <li>Metas y avances registrados.</li>
+        <li>Estado de cumplimiento.</li>
+      </ul>
+
+      <h3>Información de progreso</h3>
+
+      <ul>
+        <li>Tareas completadas y pendientes.</li>
+        <li>Estadísticas de productividad.</li>
+        <li>Rachas de actividades completadas.</li>
+        <li>Indicadores y porcentajes de avance.</li>
+        <li>Historial de actividades.</li>
+      </ul>
+
+      <h3>Preferencias de la aplicación</h3>
+
+      <ul>
+        <li>Configuraciones de visualización.</li>
+        <li>Preferencias de recordatorios.</li>
+        <li>Configuración de notificaciones.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información se utiliza para proporcionar las
+        funcionalidades de organización y seguimiento personal
+        que ofrece Pulso.
+      </p>
+
+      <ul>
+        <li>Crear y administrar tareas.</li>
+        <li>Programar recordatorios.</li>
+        <li>Organizar actividades personales.</li>
+        <li>Registrar objetivos y avances.</li>
+        <li>Calcular estadísticas de productividad.</li>
+        <li>Mostrar rachas y resultados de cumplimiento.</li>
+        <li>Consultar el historial de actividades.</li>
+        <li>Conservar las preferencias del usuario.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Almacenamiento local de información</h2>
+
+      <p>
+        Pulso está diseñada para almacenar la información
+        de organización personal directamente en el dispositivo
+        del usuario.
+      </p>
+
+      <p>
+        Las tareas, recordatorios, objetivos y estadísticas
+        pueden guardarse localmente para permitir su consulta
+        y administración sin necesidad de crear una cuenta.
+      </p>
+
+      <div class="notice green">
+        <strong>Tu información permanece en tu dispositivo:</strong>
+        el diseño de Pulso busca evitar que los registros
+        personales tengan que enviarse a servidores externos
+        para utilizar sus funciones principales.
+      </div>
+
+      <p>
+        La existencia de copias de seguridad automáticas,
+        sincronización u otros servicios dependerá de la
+        implementación y configuración del dispositivo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Recordatorios y notificaciones</h2>
+
+      <p>
+        Pulso puede utilizar notificaciones locales para
+        recordar al usuario sus actividades programadas,
+        tareas pendientes y objetivos.
+      </p>
+
+      <p>
+        Estas notificaciones pueden generarse directamente
+        en el dispositivo mediante las funciones de Android.
+      </p>
+
+      <p>
+        El usuario puede administrar los permisos de
+        notificación desde la configuración del dispositivo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Uso de estadísticas y progreso</h2>
+
+      <p>
+        Pulso puede utilizar los registros de tareas y objetivos
+        para generar estadísticas relacionadas con el avance
+        y la productividad del usuario.
+      </p>
+
+      <p>
+        Estos cálculos permiten mostrar indicadores como:
+      </p>
+
+      <ul>
+        <li>Porcentaje de tareas completadas.</li>
+        <li>Actividades pendientes.</li>
+        <li>Progreso de objetivos.</li>
+        <li>Rachas de cumplimiento.</li>
+        <li>Resumen de actividad por periodos.</li>
+      </ul>
+
+      <p>
+        Las estadísticas tienen una finalidad informativa
+        y de organización personal.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Cuentas y registro de usuarios</h2>
+
+      <p>
+        Pulso se presenta como una aplicación que no requiere
+        crear una cuenta ni iniciar sesión para utilizar
+        sus funciones principales.
+      </p>
+
+      <p>
+        Por ello, el usuario puede organizar sus actividades
+        sin proporcionar un nombre de usuario, contraseña
+        de acceso o correo electrónico para registrarse.
+      </p>
+
+      <p>
+        La información que se almacena corresponde principalmente
+        a los registros que el usuario introduce en la aplicación.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Permisos del dispositivo</h2>
+
+      <p>
+        Dependiendo de las funciones habilitadas, Pulso
+        puede utilizar permisos y mecanismos de Android.
+      </p>
+
+      <h3>Notificaciones</h3>
+      <p>
+        Para mostrar recordatorios de tareas y actividades
+        programadas, cuando el usuario autorice esta función.
+      </p>
+
+      <h3>Alarmas y programación</h3>
+      <p>
+        La aplicación puede utilizar mecanismos del sistema
+        para programar recordatorios en los horarios definidos.
+      </p>
+
+      <p>
+        Los permisos se utilizan únicamente para las funciones
+        correspondientes y pueden administrarse desde Android.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Publicidad, analítica y seguimiento</h2>
+
+      <p>
+        Pulso se presenta como una aplicación sin anuncios
+        comerciales integrados y sin necesidad de crear
+        una cuenta.
+      </p>
+
+      <p>
+        Su funcionamiento principal está orientado a la
+        organización personal directamente desde el dispositivo.
+      </p>
+
+      <p>
+        Si futuras versiones incorporan herramientas de
+        diagnóstico, analítica o medición, este aviso será
+        actualizado para describir su funcionamiento y
+        la información que puedan procesar.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa la información personal
+        ni los registros de tareas y objetivos introducidos
+        en Pulso.
+      </p>
+
+      <p>
+        De acuerdo con su diseño local anunciado, los registros
+        no necesitan transmitirse a AVG Web ni a servidores
+        externos para utilizar las funciones principales.
+      </p>
+
+      <p>
+        Si el usuario utiliza herramientas externas del
+        dispositivo para compartir información o realizar
+        respaldos, el tratamiento posterior dependerá del
+        servicio seleccionado.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas y
+        organizativas razonables para proteger la información
+        gestionada por Pulso.
+      </p>
+
+      <p>
+        Sin embargo, ningún sistema digital puede garantizar
+        seguridad absoluta.
+      </p>
+
+      <p>
+        Recomendamos mantener actualizado el dispositivo,
+        utilizar mecanismos de bloqueo de pantalla y evitar
+        instalar aplicaciones de procedencia desconocida.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>13. Conservación y eliminación de datos</h2>
+
+      <p>
+        La información podrá conservarse en el dispositivo
+        mientras el usuario mantenga sus registros en Pulso.
+      </p>
+
+      <p>
+        El usuario podrá eliminar tareas, objetivos e
+        información relacionada mediante las opciones
+        disponibles dentro de la aplicación.
+      </p>
+
+      <p>
+        La desinstalación puede eliminar los datos locales,
+        aunque podrían permanecer copias de seguridad
+        administradas por Android.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Privacidad de menores de edad</h2>
+
+      <p>
+        Pulso es una herramienta de organización personal
+        de uso general y no está diseñada para recopilar
+        deliberadamente información personal de menores
+        de edad.
+      </p>
+
+      <p>
+        Cuando resulte aplicable, el tratamiento de datos
+        personales de menores deberá realizarse conforme
+        a la legislación correspondiente y con las
+        autorizaciones necesarias.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así
+        como los demás derechos reconocidos por la legislación
+        mexicana aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el
+        tratamiento de datos personales, puedes contactar
+        a AVG Web:
+      </p>
+
+      <a href="mailto:contacto@alejandrovilchisgil.online">
+        contacto@alejandrovilchisgil.online
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>16. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad
+        para reflejar cambios en las funcionalidades de Pulso,
+        nuevas integraciones tecnológicas o modificaciones
+        en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma
+        página, indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>17. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes relacionadas
+        con este Aviso de Privacidad o con el tratamiento
+        de información en Pulso, puedes contactar al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p>Ciudad de México, México</p>
+
+      <p>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>PULSO</strong><br>
+    Tu día, en equilibrio.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
