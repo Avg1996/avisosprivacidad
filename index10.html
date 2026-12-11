@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e8f4ed">
+
+  <title>Aviso de Privacidad | MedReminder</title>
+
+  <style>
+    :root {
+      --bg: #edf6f0;
+      --surface: #ffffff;
+      --surface-soft: #f3faf6;
+      --green: #16a68c;
+      --green-dark: #087e6c;
+      --green-light: #d9f2e8;
+      --text: #17352e;
+      --muted: #647b73;
+      --border: #dcebe2;
+      --shadow: 0 8px 28px rgba(27, 91, 70, .07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 22px 90px;
+      background:
+        radial-gradient(circle at 92% 12%, #c6e9dc 0, transparent 28%),
+        radial-gradient(circle at 5% 100%, #d0ebe0 0, transparent 35%),
+        linear-gradient(130deg, #e9f5ed, #e1f0e8);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #b8e1d2;
+      opacity: .45;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 330px;
+      height: 330px;
+      top: -180px;
+      right: -80px;
+    }
+
+    .hero::after {
+      width: 260px;
+      height: 260px;
+      bottom: -190px;
+      left: -90px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .brand-icon {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 23px;
+      color: white;
+      font-size: 43px;
+      font-weight: bold;
+      background: var(--green);
+      box-shadow: 0 10px 25px #16a68c30;
+    }
+
+    .brand-name {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      color: #15332c;
+    }
+
+    .brand-subtitle {
+      display: block;
+      color: #49635a;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5.5vw, 50px);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero-description {
+      max-width: 700px;
+      color: #526d62;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: #ffffffa8;
+      border: 1px solid #b9dacc;
+      color: #236b59;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.highlight {
+      color: white;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 23px;
+      color: #647b73;
+      font-size: 13px;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -35px auto 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      padding: 26px 29px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--green);
+      border-radius: 17px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro strong {
+      color: var(--green-dark);
+      font-size: 17px;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 17px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      color: var(--green-dark);
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 0 0 15px;
+    }
+
+    .card h3 {
+      color: #258b73;
+      font-size: 16px;
+      margin: 22px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 23px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 9px;
+    }
+
+    .notice {
+      background: #e9f7f0;
+      border: 1px solid #c5e7d7;
+      border-left: 4px solid var(--green);
+      border-radius: 11px;
+      padding: 17px 20px;
+      margin-top: 18px;
+      color: #315c4c;
+    }
+
+    .notice strong {
+      color: var(--green-dark);
+    }
+
+    .warning {
+      background: #fff7e9;
+      border-color: #f0dfbd;
+      border-left-color: #d99b37;
+      color: #66502d;
+    }
+
+    .warning strong {
+      color: #94651b;
+    }
+
+    a {
+      color: var(--green-dark);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #173a30;
+      color: #c4ded3;
+      text-align: center;
+      padding: 38px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #70dfbd;
+      font-size: 17px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 20px 70px;
+      }
+
+      .brand {
+        gap: 14px;
+      }
+
+      .brand-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 34px;
+        border-radius: 18px;
+      }
+
+      .brand-subtitle {
+        font-size: 13px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">✚</div>
+        <div>
+          <div class="brand-name">MedReminder</div>
+          <span class="brand-subtitle">
+            Tus medicamentos y horarios, en un solo lugar.
+          </span>
+        </div>
+      </div>
+
+      <h1>
+        Tu tratamiento,<br>
+        <span>siempre presente.</span>
+      </h1>
+
+      <p class="hero-description">
+        Organiza tus medicamentos, configura recordatorios
+        y lleva un registro de las dosis tomadas u olvidadas.
+        Conoce cómo MedReminder maneja y protege tu información.
+      </p>
+
+      <div class="tags">
+        <span class="tag highlight">Recordatorios</span>
+        <span class="tag">Tomado / Olvidado</span>
+        <span class="tag">Horarios</span>
+        <span class="tag">Sin conexión</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 11 de diciembre de 2026
+      </span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Tu información de salud merece especial protección.</strong>
+      <p>
+        MedReminder es una aplicación diseñada para ayudar
+        a organizar medicamentos, horarios y recordatorios.
+        Este Aviso de Privacidad explica qué información puede
+        manejarse, con qué finalidades se utiliza y cómo
+        se protege.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos</h2>
+
+      <p>
+        AVG Web, desarrollador de MedReminder, es responsable
+        del tratamiento de los datos personales que, en su caso,
+        sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de MedReminder</h2>
+
+      <p>
+        MedReminder es una aplicación móvil que permite
+        administrar información relacionada con medicamentos
+        y establecer recordatorios para ayudar al usuario
+        a organizar sus horarios.
+      </p>
+
+      <p>Entre sus funciones principales se encuentran:</p>
+
+      <ul>
+        <li>Registro de medicamentos.</li>
+        <li>Configuración de horarios y frecuencias.</li>
+        <li>Programación de recordatorios.</li>
+        <li>Registro de dosis tomadas.</li>
+        <li>Registro de dosis olvidadas o pendientes.</li>
+        <li>Consulta del historial de seguimiento.</li>
+        <li>Organización de los medicamentos registrados.</li>
+        <li>Funcionamiento sin conexión a Internet para las funciones disponibles offline.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        MedReminder puede almacenar información que el usuario
+        introduce voluntariamente para organizar sus medicamentos
+        y recordatorios.
+      </p>
+
+      <h3>Información de medicamentos</h3>
+
+      <ul>
+        <li>Nombre del medicamento.</li>
+        <li>Presentación o descripción.</li>
+        <li>Dosis indicada por el usuario.</li>
+        <li>Frecuencia de administración.</li>
+        <li>Horarios programados.</li>
+        <li>Fecha de inicio y finalización, si se registra.</li>
+        <li>Notas o instrucciones personalizadas.</li>
+      </ul>
+
+      <h3>Información de seguimiento</h3>
+
+      <ul>
+        <li>Registro de dosis tomadas.</li>
+        <li>Registro de dosis olvidadas.</li>
+        <li>Fechas y horas de los registros.</li>
+        <li>Historial de cumplimiento.</li>
+        <li>Estado de los recordatorios.</li>
+      </ul>
+
+      <h3>Preferencias de la aplicación</h3>
+
+      <ul>
+        <li>Configuración de notificaciones.</li>
+        <li>Preferencias de horarios.</li>
+        <li>Opciones de visualización.</li>
+      </ul>
+
+      <div class="notice warning">
+        <strong>Información sensible:</strong>
+        los nombres de medicamentos, dosis y registros de
+        administración pueden revelar información relacionada
+        con la salud. Por ello, deben tratarse con especial cuidado.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información se utiliza para proporcionar las
+        funcionalidades de organización y seguimiento
+        de medicamentos de MedReminder.
+      </p>
+
+      <ul>
+        <li>Registrar medicamentos y sus horarios.</li>
+        <li>Configurar recordatorios de administración.</li>
+        <li>Mostrar las próximas dosis programadas.</li>
+        <li>Registrar dosis como tomadas u olvidadas.</li>
+        <li>Consultar el historial de seguimiento.</li>
+        <li>Organizar la información introducida por el usuario.</li>
+        <li>Conservar las preferencias de funcionamiento.</li>
+      </ul>
+
+      <p>
+        La información no debe utilizarse para finalidades
+        publicitarias ni para elaborar perfiles comerciales
+        relacionados con la salud.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Almacenamiento local y funcionamiento sin conexión</h2>
+
+      <p>
+        MedReminder está diseñada para permitir la administración
+        de medicamentos y recordatorios sin depender de una
+        conexión permanente a Internet.
+      </p>
+
+      <p>
+        La información necesaria para las funciones disponibles
+        sin conexión puede almacenarse directamente en el
+        dispositivo del usuario.
+      </p>
+
+      <div class="notice">
+        <strong>Tu información bajo tu control:</strong>
+        el diseño de la aplicación busca que los registros
+        de medicamentos y horarios puedan consultarse
+        directamente desde el dispositivo.
+      </div>
+
+      <p>
+        El alcance del almacenamiento local, las copias de
+        seguridad y cualquier posible sincronización dependerán
+        de la implementación técnica y de la configuración
+        del dispositivo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Recordatorios y notificaciones</h2>
+
+      <p>
+        La aplicación puede utilizar las funciones de Android
+        para programar notificaciones relacionadas con los
+        horarios de los medicamentos.
+      </p>
+
+      <p>
+        Estas notificaciones tienen como finalidad ayudar
+        al usuario a recordar las actividades que ha registrado.
+      </p>
+
+      <p>
+        Para proporcionar esta función, la aplicación puede
+        requerir autorización para mostrar notificaciones
+        y utilizar mecanismos de programación de alarmas.
+      </p>
+
+      <p>
+        El usuario puede administrar los permisos desde
+        la configuración de su dispositivo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Registro de dosis tomadas u olvidadas</h2>
+
+      <p>
+        MedReminder permite registrar el estado de las dosis
+        conforme a las opciones disponibles en la aplicación.
+      </p>
+
+      <p>
+        Estos registros pueden incluir la fecha, la hora
+        y el estado seleccionado por el usuario, como
+        "Tomado" u "Olvidado".
+      </p>
+
+      <p>
+        Esta información se utiliza para mostrar el historial
+        y facilitar el seguimiento personal de los registros.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Uso responsable de la información médica</h2>
+
+      <p>
+        MedReminder es una herramienta de organización
+        y recordatorio. No es un servicio médico, no realiza
+        diagnósticos y no sustituye la orientación de un
+        profesional de la salud.
+      </p>
+
+      <p>
+        El usuario debe introducir correctamente la información
+        de sus medicamentos y seguir las indicaciones
+        proporcionadas por su médico o profesional sanitario.
+      </p>
+
+      <div class="notice warning">
+        <strong>Importante:</strong>
+        las notificaciones de la aplicación no garantizan
+        que una dosis haya sido administrada. El registro
+        "Tomado" depende de la acción del usuario y no
+        constituye una verificación médica.
+      </div>
+
+      <p>
+        No modifiques dosis, horarios ni tratamientos
+        basándote únicamente en la información mostrada
+        por la aplicación.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Permisos del dispositivo</h2>
+
+      <p>
+        MedReminder puede utilizar los permisos necesarios
+        para proporcionar sus funcionalidades.
+      </p>
+
+      <h3>Notificaciones</h3>
+      <p>
+        Para mostrar recordatorios de medicamentos cuando
+        el usuario haya autorizado esta función.
+      </p>
+
+      <h3>Alarmas y programación</h3>
+      <p>
+        Para programar avisos en las fechas y horarios
+        configurados, cuando la versión de Android lo requiera.
+      </p>
+
+      <h3>Almacenamiento</h3>
+      <p>
+        La aplicación puede utilizar el almacenamiento
+        interno del dispositivo para conservar los registros
+        y preferencias necesarios para su funcionamiento.
+      </p>
+
+      <p>
+        Los permisos solicitados deben limitarse a los
+        necesarios para las funciones disponibles.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Cuentas y registro de usuarios</h2>
+
+      <p>
+        MedReminder está presentada como una aplicación
+        que permite organizar medicamentos y recordatorios
+        sin depender de una conexión permanente a Internet.
+      </p>
+
+      <p>
+        La necesidad de crear una cuenta o proporcionar
+        información de identificación dependerá de las
+        funciones que incorpore la versión instalada.
+      </p>
+
+      <p>
+        Si se implementan funciones de registro o sincronización
+        en futuras versiones, este aviso será actualizado
+        para explicar el tratamiento correspondiente.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Publicidad, analítica y seguimiento</h2>
+
+      <p>
+        La información sobre medicamentos y dosis no debe
+        utilizarse para mostrar publicidad personalizada.
+      </p>
+
+      <p>
+        Si futuras versiones incorporan herramientas de
+        diagnóstico, analítica o medición, este aviso será
+        actualizado para informar sobre los datos procesados,
+        sus finalidades y los servicios involucrados.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa los registros de medicamentos,
+        dosis ni horarios introducidos por los usuarios.
+      </p>
+
+      <p>
+        Las funciones de recordatorio y seguimiento disponibles
+        sin conexión están diseñadas para operar directamente
+        desde el dispositivo.
+      </p>
+
+      <p>
+        Si el usuario utiliza funciones externas del dispositivo
+        para compartir información o realizar respaldos,
+        el tratamiento posterior dependerá del servicio
+        seleccionado.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>13. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas
+        y organizativas razonables para proteger la
+        información administrada por MedReminder.
+      </p>
+
+      <p>
+        No obstante, ningún sistema puede garantizar
+        seguridad absoluta.
+      </p>
+
+      <p>
+        Recomendamos mantener actualizado Android,
+        utilizar un bloqueo de pantalla seguro y evitar
+        compartir el dispositivo con personas no autorizadas.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Conservación y eliminación de datos</h2>
+
+      <p>
+        La información podrá conservarse en el dispositivo
+        mientras el usuario mantenga sus registros en
+        MedReminder.
+      </p>
+
+      <p>
+        El usuario podrá modificar o eliminar los registros
+        mediante las opciones disponibles en la aplicación.
+      </p>
+
+      <p>
+        La desinstalación puede eliminar los datos locales
+        de la aplicación, aunque podrían permanecer copias
+        de seguridad administradas por Android.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Privacidad de menores de edad</h2>
+
+      <p>
+        MedReminder es una herramienta de organización
+        de medicamentos de uso general.
+      </p>
+
+      <p>
+        Si se utiliza para registrar medicamentos de un menor,
+        el padre, madre o tutor deberá asegurarse de contar
+        con las autorizaciones necesarias y supervisar
+        el uso de la aplicación.
+      </p>
+
+      <p>
+        El tratamiento de información personal de menores
+        se realizará conforme a la legislación aplicable.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>16. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así
+        como los demás derechos reconocidos por la legislación
+        mexicana aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el
+        tratamiento de datos personales, puedes contactar
+        a AVG Web:
+      </p>
+
+      <a href="mailto:contacto@alejandrovilchisgil.online">
+        contacto@alejandrovilchisgil.online
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>17. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad
+        para reflejar cambios en las funcionalidades de
+        MedReminder, nuevas integraciones tecnológicas
+        o modificaciones en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma
+        página, indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>18. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes relacionadas
+        con este Aviso de Privacidad o con el tratamiento
+        de información en MedReminder, puedes contactar
+        al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p>Ciudad de México, México</p>
+
+      <p>
+        <a href="mailto:contacto@alejandrovilchisgil.online">
+          contacto@alejandrovilchisgil.online
+        </a>
+      </p>
+
+      <p>
+        <a href="https://alejandrovilchisgil.online"
+           target="_blank" rel="noopener noreferrer">
+          https://alejandrovilchisgil.online
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>MedReminder</strong><br>
+    Tus medicamentos y horarios, en un solo lugar.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
