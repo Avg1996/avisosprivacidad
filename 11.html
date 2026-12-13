@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e5ebf1">
+
+  <title>Aviso de Privacidad | ColorPicker</title>
+
+  <style>
+    :root {
+      --bg: #e5ebf1;
+      --surface: #ffffff;
+      --surface-soft: #f4f7fa;
+      --blue: #39799b;
+      --blue-dark: #285b78;
+      --blue-light: #dceaf2;
+      --text: #19232d;
+      --muted: #65727e;
+      --border: #d9e1e8;
+      --shadow: 0 8px 28px rgba(35, 57, 75, .07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 22px 90px;
+      background:
+        radial-gradient(circle at 90% 15%, #d0e0ec 0, transparent 30%),
+        radial-gradient(circle at 5% 100%, #d4e1e9 0, transparent 38%),
+        linear-gradient(130deg, #edf1f5, #dce5ed);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #c6d8e4;
+      opacity: .55;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 330px;
+      height: 330px;
+      top: -190px;
+      right: -90px;
+    }
+
+    .hero::after {
+      width: 280px;
+      height: 280px;
+      bottom: -200px;
+      left: -110px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .brand-icon {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      color: white;
+      font-size: 38px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #4b8caf, #285d7d);
+      box-shadow: 0 10px 25px #39799b35;
+    }
+
+    .brand-name {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      color: #19232d;
+    }
+
+    .brand-subtitle {
+      display: block;
+      color: #536473;
+      font-size: 15px;
+      margin-top: 7px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5.5vw, 50px);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+    }
+
+    .hero-description {
+      max-width: 700px;
+      color: #596775;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: #ffffffbd;
+      border: 1px solid #cbd8e2;
+      color: #3c627b;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.highlight {
+      color: white;
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 23px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -35px auto 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      padding: 26px 29px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--blue);
+      border-radius: 17px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro strong {
+      color: var(--blue-dark);
+      font-size: 17px;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 17px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      color: var(--blue-dark);
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 0 0 15px;
+    }
+
+    .card h3 {
+      color: #39799b;
+      font-size: 16px;
+      margin: 22px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 23px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 9px;
+    }
+
+    .notice {
+      background: #edf5fa;
+      border: 1px solid #cbdfea;
+      border-left: 4px solid var(--blue);
+      border-radius: 11px;
+      padding: 17px 20px;
+      margin-top: 18px;
+      color: #405d70;
+    }
+
+    .notice strong {
+      color: var(--blue-dark);
+    }
+
+    .warning {
+      background: #fff7e9;
+      border-color: #f0dfbd;
+      border-left-color: #d99b37;
+      color: #66502d;
+    }
+
+    .warning strong {
+      color: #94651b;
+    }
+
+    a {
+      color: var(--blue-dark);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #202e3a;
+      color: #c7d4df;
+      text-align: center;
+      padding: 38px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #8fc5e3;
+      font-size: 17px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 20px 70px;
+      }
+
+      .brand {
+        gap: 14px;
+      }
+
+      .brand-icon {
+        width: 62px;
+        height: 62px;
+        font-size: 31px;
+        border-radius: 17px;
+      }
+
+      .brand-subtitle {
+        font-size: 13px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">◉</div>
+        <div>
+          <div class="brand-name">ColorPicker</div>
+          <span class="brand-subtitle">
+            Extrae colores de tus fotografías.
+          </span>
+        </div>
+      </div>
+
+      <h1>
+        Los colores de tus ideas,<br>
+        <span>en una sola paleta.</span>
+      </h1>
+
+      <p class="hero-description">
+        Analiza fotografías, identifica colores y crea
+        combinaciones personalizadas con códigos HEX y RGB.
+        Conoce cómo ColorPicker maneja tu información.
+      </p>
+
+      <div class="tags">
+        <span class="tag highlight">HEX y RGB</span>
+        <span class="tag">Extraer colores</span>
+        <span class="tag">Paletas personalizadas</span>
+        <span class="tag">Guardar paletas</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 12 de diciembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Tu creatividad es personal. Tu privacidad también.</strong>
+      <p>
+        ColorPicker es una aplicación móvil que permite extraer
+        colores de fotografías, identificar sus valores HEX y RGB
+        y crear paletas para proyectos creativos. Este Aviso de
+        Privacidad explica qué información puede manejarse,
+        con qué finalidad y cómo se protege.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos</h2>
+
+      <p>
+        AVG Web, desarrollador de ColorPicker, es responsable
+        del tratamiento de los datos personales que, en su caso,
+        sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://avg1996.github.io/avisosprivacidad/index11.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de ColorPicker</h2>
+
+      <p>
+        ColorPicker es una aplicación móvil diseñada para
+        identificar colores presentes en imágenes y fotografías,
+        generar paletas y facilitar su utilización en proyectos
+        de diseño, ilustración y creación visual.
+      </p>
+
+      <p>Entre sus funcionalidades principales se encuentran:</p>
+
+      <ul>
+        <li>Seleccionar fotografías para analizar sus colores.</li>
+        <li>Extraer colores predominantes de una imagen.</li>
+        <li>Generar paletas de colores automáticamente.</li>
+        <li>Consultar códigos HEX.</li>
+        <li>Consultar valores RGB.</li>
+        <li>Visualizar combinaciones de colores.</li>
+        <li>Guardar paletas personalizadas.</li>
+        <li>Consultar las paletas guardadas.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        ColorPicker puede procesar información que el usuario
+        proporciona voluntariamente al utilizar sus funciones.
+      </p>
+
+      <h3>Fotografías e imágenes</h3>
+
+      <ul>
+        <li>Imágenes seleccionadas por el usuario.</li>
+        <li>Fotografías utilizadas para extraer colores.</li>
+        <li>Información visual necesaria para analizar los colores.</li>
+      </ul>
+
+      <h3>Información de colores</h3>
+
+      <ul>
+        <li>Valores HEX de los colores identificados.</li>
+        <li>Valores RGB.</li>
+        <li>Paletas generadas.</li>
+        <li>Combinaciones de colores seleccionadas.</li>
+      </ul>
+
+      <h3>Información de personalización</h3>
+
+      <ul>
+        <li>Paletas guardadas por el usuario.</li>
+        <li>Nombres personalizados de paletas, si la función existe.</li>
+        <li>Preferencias de visualización y configuración.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información se utiliza para proporcionar las
+        funcionalidades de análisis y administración de colores
+        disponibles en ColorPicker.
+      </p>
+
+      <ul>
+        <li>Procesar imágenes seleccionadas por el usuario.</li>
+        <li>Identificar colores presentes en las fotografías.</li>
+        <li>Generar paletas de colores.</li>
+        <li>Calcular valores HEX y RGB.</li>
+        <li>Guardar y consultar combinaciones de colores.</li>
+        <li>Conservar las preferencias de la aplicación.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Acceso a fotografías e imágenes</h2>
+
+      <p>
+        Para utilizar la función de extracción de colores,
+        ColorPicker puede permitir que el usuario seleccione
+        imágenes desde su dispositivo.
+      </p>
+
+      <p>
+        El acceso a las fotografías se realizará mediante
+        los mecanismos disponibles en Android, de acuerdo
+        con la implementación de la aplicación.
+      </p>
+
+      <p>
+        La selección de una fotografía tiene como finalidad
+        analizar sus colores y generar una paleta.
+      </p>
+
+      <div class="notice">
+        <strong>Control del usuario:</strong>
+        el usuario decide qué fotografía desea seleccionar
+        para utilizar las funciones de ColorPicker.
+      </div>
+
+      <p>
+        La aplicación no debe acceder a imágenes que no sean
+        necesarias para la función solicitada ni utilizar
+        las fotografías para finalidades distintas sin
+        informar previamente al usuario.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Procesamiento de imágenes</h2>
+
+      <p>
+        Las fotografías seleccionadas pueden procesarse
+        para identificar los colores que contienen y generar
+        representaciones mediante valores HEX y RGB.
+      </p>
+
+      <p>
+        El procesamiento puede incluir operaciones de análisis
+        de píxeles, identificación de colores predominantes
+        y creación de combinaciones.
+      </p>
+
+      <p>
+        El tratamiento de las imágenes dependerá de la
+        implementación técnica de la aplicación.
+      </p>
+
+      <div class="notice warning">
+        <strong>Importante:</strong>
+        si las imágenes se procesan exclusivamente en el
+        dispositivo, no se enviarán a un servidor para
+        realizar ese análisis. Si alguna versión incorpora
+        procesamiento remoto, deberá informarse expresamente
+        antes de utilizar esa función.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>7. Paletas de colores guardadas</h2>
+
+      <p>
+        ColorPicker puede permitir guardar las paletas
+        generadas para consultarlas posteriormente.
+      </p>
+
+      <p>
+        La información asociada puede incluir:
+      </p>
+
+      <ul>
+        <li>Valores HEX de los colores.</li>
+        <li>Valores RGB.</li>
+        <li>Combinaciones generadas.</li>
+        <li>Nombres o etiquetas personalizados, si están disponibles.</li>
+      </ul>
+
+      <p>
+        La información se conservará de acuerdo con el
+        mecanismo de almacenamiento implementado en la aplicación.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Almacenamiento de información</h2>
+
+      <p>
+        Los datos generados por ColorPicker, como las paletas
+        y los valores de color, pueden almacenarse localmente
+        en el dispositivo para facilitar su consulta.
+      </p>
+
+      <p>
+        La ubicación y duración del almacenamiento dependerán
+        de las funciones y configuraciones disponibles.
+      </p>
+
+      <p>
+        Si se utilizan servicios externos, sincronización
+        o almacenamiento en la nube, estos deberán
+        identificarse y describirse en una actualización
+        de este aviso.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Permisos del dispositivo</h2>
+
+      <p>
+        ColorPicker puede utilizar permisos o mecanismos
+        de Android necesarios para proporcionar sus funciones.
+      </p>
+
+      <h3>Selección de imágenes</h3>
+      <p>
+        Para permitir que el usuario elija fotografías
+        desde su dispositivo mediante el selector de imágenes
+        disponible en Android.
+      </p>
+
+      <h3>Cámara</h3>
+      <p>
+        Si una versión de la aplicación incorpora captura
+        directa de fotografías, podrá solicitar acceso
+        a la cámara para proporcionar esa función.
+      </p>
+
+      <h3>Almacenamiento</h3>
+      <p>
+        La aplicación puede utilizar almacenamiento local
+        para conservar paletas y preferencias.
+      </p>
+
+      <p>
+        Los permisos solicitados deben limitarse a los
+        estrictamente necesarios para las funcionalidades
+        disponibles.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Cuentas de usuario</h2>
+
+      <p>
+        La necesidad de crear una cuenta o iniciar sesión
+        dependerá de las funcionalidades incorporadas
+        en la versión instalada.
+      </p>
+
+      <p>
+        Si la aplicación permite utilizar sus funciones
+        principales sin registro, no será necesario
+        proporcionar datos de identificación para esas funciones.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Publicidad, analítica y seguimiento</h2>
+
+      <p>
+        La información de las fotografías y las paletas
+        no debe utilizarse para fines publicitarios ajenos
+        al funcionamiento de ColorPicker.
+      </p>
+
+      <p>
+        Si se incorporan herramientas de analítica,
+        diagnóstico, publicidad o medición, este aviso
+        será actualizado para explicar qué información
+        procesan y con qué finalidad.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa las fotografías, imágenes
+        ni paletas de colores de los usuarios.
+      </p>
+
+      <p>
+        Si el usuario utiliza funciones externas para
+        compartir imágenes, paletas o códigos de color,
+        el tratamiento posterior dependerá del servicio
+        o aplicación seleccionada.
+      </p>
+
+      <p>
+        Cualquier transferencia de información a servicios
+        externos deberá realizarse conforme a las finalidades
+        informadas y a la legislación aplicable.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>13. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas
+        y organizativas razonables para proteger la
+        información procesada por ColorPicker.
+      </p>
+
+      <p>
+        Sin embargo, ningún sistema digital puede garantizar
+        seguridad absoluta.
+      </p>
+
+      <p>
+        Se recomienda mantener actualizado el dispositivo
+        y utilizar aplicaciones y servicios de confianza
+        para almacenar o compartir fotografías.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Conservación y eliminación de datos</h2>
+
+      <p>
+        Las paletas y preferencias podrán conservarse
+        mientras el usuario mantenga sus registros en
+        la aplicación.
+      </p>
+
+      <p>
+        El usuario podrá eliminar las paletas guardadas
+        mediante las opciones disponibles en ColorPicker.
+      </p>
+
+      <p>
+        La desinstalación puede eliminar los datos locales,
+        aunque podrían permanecer copias de seguridad
+        administradas por el sistema operativo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Privacidad de menores de edad</h2>
+
+      <p>
+        ColorPicker es una herramienta de edición y análisis
+        de colores de uso general. No está diseñada para
+        recopilar deliberadamente información personal
+        de menores de edad.
+      </p>
+
+      <p>
+        Cuando resulte aplicable, el tratamiento de datos
+        personales de menores deberá realizarse conforme
+        a la legislación correspondiente y con las
+        autorizaciones necesarias.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>16. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así
+        como los demás derechos reconocidos por la legislación
+        mexicana aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el
+        tratamiento de datos personales, puedes contactar
+        a AVG Web:
+      </p>
+
+      <a href="mailto:avg199@live.com.mx">
+        avg199@live.com.mx
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>17. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad
+        para reflejar cambios en las funcionalidades de
+        ColorPicker, nuevas integraciones tecnológicas
+        o modificaciones en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma
+        página, indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>18. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes relacionadas
+        con este Aviso de Privacidad o con el tratamiento
+        de información en ColorPicker, puedes contactar
+        al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p>Ciudad de México, México</p>
+
+      <p>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <a href="https://avg1996.github.io/avisosprivacidad/index11.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>ColorPicker</strong><br>
+    Extrae colores. Crea paletas. Inspira tus ideas.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
