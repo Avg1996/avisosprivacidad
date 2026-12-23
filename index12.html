@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3920a0">
+
+  <meta name="description" content="Aviso de Privacidad de RandomPicker. Conoce cómo se maneja la información utilizada en la aplicación de ruletas, sorteos y decisiones aleatorias.">
+
+  <title>Aviso de Privacidad | RandomPicker</title>
+
+  <style>
+    :root {
+      --bg: #f3f0ff;
+      --surface: #ffffff;
+      --purple: #5936ce;
+      --purple-dark: #352080;
+      --purple-light: #eee9ff;
+      --yellow: #ffd45e;
+      --text: #242039;
+      --muted: #706b83;
+      --border: #e7e1f5;
+      --shadow: 0 8px 28px rgba(57, 32, 130, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 22px 90px;
+      background:
+        radial-gradient(circle at 95% 10%, #7547dc 0, transparent 35%),
+        radial-gradient(circle at 5% 100%, #25146f 0, transparent 40%),
+        linear-gradient(130deg, #26136e, #5430c5 65%, #7541d7);
+      color: #ffffff;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #8060e5;
+      opacity: .22;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 350px;
+      height: 350px;
+      top: -200px;
+      right: -90px;
+    }
+
+    .hero::after {
+      width: 280px;
+      height: 280px;
+      bottom: -200px;
+      left: -100px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      margin-bottom: 35px;
+    }
+
+    .brand-icon {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 39px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ff8bb7, #ffd45e, #55d7c1);
+      border: 5px solid #ffffff;
+      box-shadow: 0 8px 25px #130b493d;
+    }
+
+    .brand-name {
+      font-size: clamp(30px, 5vw, 43px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -1.3px;
+    }
+
+    .brand-subtitle {
+      display: block;
+      color: #e2d9ff;
+      font-size: 15px;
+      margin-top: 7px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 54px);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: var(--yellow);
+    }
+
+    .hero-description {
+      max-width: 700px;
+      color: #e6dfff;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 30px;
+      background: #ffffff20;
+      border: 1px solid #ffffff40;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.highlight {
+      color: #30205f;
+      background: var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 23px;
+      color: #d1c5ff;
+      font-size: 13px;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -35px auto 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      padding: 26px 29px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--purple);
+      border-radius: 17px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro strong {
+      color: var(--purple-dark);
+      font-size: 17px;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 17px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      color: var(--purple-dark);
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 0 0 15px;
+    }
+
+    .card h3 {
+      color: var(--purple);
+      font-size: 16px;
+      margin: 22px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 23px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 9px;
+    }
+
+    .notice {
+      background: var(--purple-light);
+      border: 1px solid #dcd1ff;
+      border-left: 4px solid var(--purple);
+      border-radius: 11px;
+      padding: 17px 20px;
+      margin-top: 18px;
+      color: #514477;
+    }
+
+    .notice strong {
+      color: var(--purple-dark);
+    }
+
+    .notice.yellow {
+      background: #fff8e6;
+      border-color: #f2e2ad;
+      border-left-color: #e4b53f;
+      color: #705c29;
+    }
+
+    .notice.yellow strong {
+      color: #8a6819;
+    }
+
+    a {
+      color: var(--purple);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #21164d;
+      color: #d0c8eb;
+      text-align: center;
+      padding: 38px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--yellow);
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 20px 70px;
+      }
+
+      .brand {
+        gap: 13px;
+      }
+
+      .brand-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+      }
+
+      .brand-subtitle {
+        font-size: 13px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">◉</div>
+        <div>
+          <div class="brand-name">RandomPicker</div>
+          <span class="brand-subtitle">
+            Gira. Sortea. Decide.
+          </span>
+        </div>
+      </div>
+
+      <h1>
+        Tus decisiones,<br>
+        <span>de una forma aleatoria.</span>
+      </h1>
+
+      <p class="hero-description">
+        Crea ruletas de nombres, realiza sorteos y toma
+        decisiones fácilmente. Todo desde tu dispositivo,
+        sin conexión a Internet y sin registro online.
+      </p>
+
+      <div class="tags">
+        <span class="tag highlight">100 % local</span>
+        <span class="tag">Sin registro online</span>
+        <span class="tag">Sin anuncios</span>
+        <span class="tag">Sorteos y decisiones</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 23 de diciembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>La privacidad también forma parte de cada decisión.</strong>
+      <p>
+        RandomPicker es una aplicación diseñada para crear
+        ruletas de nombres, realizar sorteos y seleccionar
+        opciones de manera aleatoria. Este Aviso de Privacidad
+        explica cómo se maneja la información utilizada
+        durante el funcionamiento de la aplicación.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos</h2>
+
+      <p>
+        AVG Web, desarrollador de RandomPicker, es responsable
+        del tratamiento de los datos personales que, en su caso,
+        sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="http://avg1996.github.io/avisosprivacidad/index12.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de privacidad
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de RandomPicker</h2>
+
+      <p>
+        RandomPicker es una aplicación móvil que permite
+        organizar listas de nombres y opciones para realizar
+        sorteos, selecciones aleatorias y tomar decisiones
+        mediante una ruleta interactiva.
+      </p>
+
+      <p>Entre sus funciones se encuentran:</p>
+
+      <ul>
+        <li>Crear ruletas personalizadas.</li>
+        <li>Agregar nombres y opciones a una lista.</li>
+        <li>Girar una ruleta para seleccionar un resultado.</li>
+        <li>Realizar sorteos aleatorios.</li>
+        <li>Seleccionar ganadores.</li>
+        <li>Personalizar las opciones disponibles.</li>
+        <li>Guardar o consultar listas, si la función está disponible.</li>
+        <li>Utilizar las funciones principales sin conexión a Internet.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede manejar la aplicación</h2>
+
+      <p>
+        RandomPicker puede procesar información introducida
+        voluntariamente por el usuario para configurar
+        sus sorteos y selecciones.
+      </p>
+
+      <h3>Información de las listas</h3>
+
+      <ul>
+        <li>Nombres de personas.</li>
+        <li>Opciones o elementos participantes.</li>
+        <li>Listas creadas por el usuario.</li>
+        <li>Etiquetas o nombres personalizados.</li>
+      </ul>
+
+      <h3>Información de los sorteos</h3>
+
+      <ul>
+        <li>Opciones disponibles en cada ruleta.</li>
+        <li>Resultado de las selecciones aleatorias.</li>
+        <li>Historial de resultados, si está disponible.</li>
+        <li>Configuraciones personalizadas de la ruleta.</li>
+      </ul>
+
+      <h3>Preferencias de la aplicación</h3>
+
+      <ul>
+        <li>Preferencias visuales.</li>
+        <li>Configuración de las ruletas.</li>
+        <li>Opciones de personalización.</li>
+      </ul>
+
+      <div class="notice">
+        <strong>Importante:</strong>
+        los nombres introducidos en una ruleta pueden
+        corresponder a datos personales de otras personas.
+        El usuario debe contar con una justificación adecuada
+        para introducir y utilizar esa información.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información utilizada por RandomPicker tiene como
+        finalidad proporcionar las herramientas de sorteos
+        y selección aleatoria de la aplicación.
+      </p>
+
+      <ul>
+        <li>Crear y administrar listas de participantes.</li>
+        <li>Configurar ruletas personalizadas.</li>
+        <li>Realizar selecciones aleatorias.</li>
+        <li>Mostrar los resultados de los sorteos.</li>
+        <li>Guardar configuraciones y listas, cuando corresponda.</li>
+        <li>Facilitar la consulta de resultados anteriores, si está disponible.</li>
+        <li>Personalizar la experiencia de uso.</li>
+      </ul>
+
+      <p>
+        La información no se utiliza para crear perfiles
+        publicitarios ni para comercializar los datos
+        introducidos en la aplicación.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Almacenamiento local</h2>
+
+      <p>
+        RandomPicker está diseñada para funcionar de manera
+        local en el dispositivo del usuario, sin requerir
+        una conexión permanente a Internet.
+      </p>
+
+      <p>
+        Las listas, nombres, configuraciones y demás datos
+        necesarios para las funciones disponibles pueden
+        almacenarse directamente en el dispositivo.
+      </p>
+
+      <div class="notice">
+        <strong>100 % local:</strong>
+        de acuerdo con el funcionamiento anunciado de
+        RandomPicker, la información utilizada para crear
+        listas y realizar sorteos permanece en el dispositivo
+        y no requiere enviarse a servidores externos.
+      </div>
+
+      <p>
+        El usuario debe tener en cuenta que las copias
+        de seguridad del sistema operativo pueden conservar
+        información de aplicaciones, dependiendo de la
+        configuración del dispositivo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Funcionamiento sin conexión a Internet</h2>
+
+      <p>
+        RandomPicker permite utilizar sus funciones principales
+        sin necesidad de conectarse a Internet.
+      </p>
+
+      <p>
+        La creación de listas, configuración de ruletas
+        y realización de selecciones se llevan a cabo
+        mediante las funcionalidades disponibles en el
+        propio dispositivo.
+      </p>
+
+      <p>
+        La aplicación no requiere un registro online
+        para utilizar sus funciones principales.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Sin cuentas ni registro online</h2>
+
+      <p>
+        RandomPicker está diseñada para utilizarse sin
+        necesidad de crear una cuenta, proporcionar
+        credenciales o registrarse en una plataforma online.
+      </p>
+
+      <p>
+        El usuario puede utilizar las funciones disponibles
+        directamente desde la aplicación.
+      </p>
+
+      <p>
+        La información que introduzca en sus listas se utiliza
+        para el funcionamiento local de las ruletas y sorteos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Selecciones y resultados aleatorios</h2>
+
+      <p>
+        La aplicación procesa las opciones introducidas
+        por el usuario para realizar selecciones aleatorias
+        y mostrar los resultados correspondientes.
+      </p>
+
+      <p>
+        Los resultados tienen como finalidad facilitar
+        sorteos y decisiones de carácter recreativo
+        u organizativo.
+      </p>
+
+      <p>
+        RandomPicker no verifica la identidad de los
+        participantes ni certifica legalmente la validez
+        de un sorteo.
+      </p>
+
+      <div class="notice yellow">
+        <strong>Nota:</strong>
+        el uso de RandomPicker para concursos, promociones
+        o sorteos oficiales queda bajo la responsabilidad
+        de quien organiza la actividad, quien deberá cumplir
+        las reglas y disposiciones legales correspondientes.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>9. Permisos del dispositivo</h2>
+
+      <p>
+        RandomPicker procura utilizar únicamente los permisos
+        necesarios para su funcionamiento.
+      </p>
+
+      <p>
+        Las funciones principales de creación de listas,
+        ruletas y sorteos no requieren una conexión
+        permanente a Internet.
+      </p>
+
+      <p>
+        Si futuras versiones incorporan funciones adicionales
+        que requieran permisos específicos, estos se solicitarán
+        conforme a las necesidades de dichas funcionalidades.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Publicidad y seguimiento</h2>
+
+      <p>
+        RandomPicker se presenta como una aplicación
+        sin anuncios publicitarios.
+      </p>
+
+      <p>
+        La aplicación no está diseñada para utilizar
+        los nombres, listas o resultados de los sorteos
+        con fines de publicidad personalizada.
+      </p>
+
+      <p>
+        Si en futuras versiones se incorporan herramientas
+        de analítica, medición o servicios externos, este
+        aviso será actualizado para explicar su funcionamiento
+        y el tratamiento de información correspondiente.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa ni comparte deliberadamente
+        las listas, nombres o resultados introducidos
+        por los usuarios con fines comerciales.
+      </p>
+
+      <p>
+        El funcionamiento local de RandomPicker no requiere
+        transmitir esta información a servidores externos.
+      </p>
+
+      <p>
+        Si el usuario utiliza funciones externas del dispositivo
+        para compartir resultados o listas, el tratamiento
+        posterior dependerá de la aplicación o servicio
+        seleccionado.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas
+        y organizativas razonables para proteger la información
+        manejada por RandomPicker.
+      </p>
+
+      <p>
+        Sin embargo, ningún sistema digital puede garantizar
+        seguridad absoluta.
+      </p>
+
+      <p>
+        Se recomienda mantener actualizado el dispositivo,
+        utilizar mecanismos de bloqueo de pantalla y evitar
+        compartir información personal innecesariamente.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>13. Conservación y eliminación de datos</h2>
+
+      <p>
+        Las listas, nombres y configuraciones podrán
+        conservarse localmente mientras el usuario
+        mantenga esa información en la aplicación.
+      </p>
+
+      <p>
+        El usuario podrá eliminar los registros mediante
+        las opciones disponibles en RandomPicker.
+      </p>
+
+      <p>
+        La desinstalación puede eliminar los datos locales
+        de la aplicación, aunque podrían permanecer copias
+        de seguridad administradas por el sistema operativo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Privacidad de menores de edad</h2>
+
+      <p>
+        RandomPicker es una herramienta de uso general
+        para sorteos y toma de decisiones.
+      </p>
+
+      <p>
+        Cuando se utilice para introducir nombres de menores
+        de edad, el usuario deberá contar con las autorizaciones
+        que correspondan y evitar introducir información
+        personal innecesaria.
+      </p>
+
+      <p>
+        El tratamiento de información personal de menores
+        se realizará conforme a la legislación aplicable.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así
+        como los demás derechos reconocidos por la legislación
+        mexicana aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el
+        tratamiento de datos personales, puedes contactar
+        a AVG Web:
+      </p>
+
+      <a href="mailto:avg199@live.com.mx">
+        avg199@live.com.mx
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>16. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad
+        para reflejar cambios en las funcionalidades de
+        RandomPicker, nuevas integraciones tecnológicas
+        o modificaciones en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma
+        página, indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>17. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes relacionadas
+        con este Aviso de Privacidad o con el tratamiento
+        de información en RandomPicker, puedes contactar
+        al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p>Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="http://avg1996.github.io/avisosprivacidad/index12.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>RandomPicker</strong><br>
+    Gira. Sortea. Decide.<br>
+    100 % local · Sin conexión · Sin anuncios.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
