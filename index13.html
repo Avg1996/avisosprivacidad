@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3925a8">
+
+  <meta name="description" content="Aviso de Privacidad de Folio PDF. Conoce cómo se procesa y protege la información al leer, crear, editar, escanear y convertir documentos PDF.">
+
+  <title>Aviso de Privacidad | Folio PDF</title>
+
+  <style>
+    :root {
+      --bg: #f2f0fc;
+      --surface: #ffffff;
+      --purple: #5140d8;
+      --purple-dark: #302078;
+      --purple-light: #eeeaff;
+      --blue: #167b99;
+      --text: #25223b;
+      --muted: #716e85;
+      --border: #e5e1f2;
+      --shadow: 0 8px 28px rgba(48, 32, 120, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 22px 85px;
+      background:
+        radial-gradient(circle at 95% 10%, #5145bc 0, transparent 34%),
+        radial-gradient(circle at 5% 100%, #5146e8 0, transparent 38%),
+        linear-gradient(125deg, #4a39d5, #302078 75%, #24175f);
+      color: #ffffff;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #8278e8;
+      opacity: .17;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 350px;
+      height: 350px;
+      top: -190px;
+      right: -100px;
+    }
+
+    .hero::after {
+      width: 280px;
+      height: 280px;
+      bottom: -200px;
+      left: -110px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .brand-icon {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #7770ff, #21165c);
+      border: 1px solid #ffffff45;
+      box-shadow: 0 8px 24px #17104c55;
+      font-size: 39px;
+    }
+
+    .brand-name {
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -1.4px;
+    }
+
+    .brand-subtitle {
+      display: block;
+      color: #d9d5ff;
+      font-size: 15px;
+      margin-top: 7px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 53px);
+      line-height: 1.15;
+      margin: 0 0 15px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: #b7b0ff;
+    }
+
+    .hero-description {
+      max-width: 720px;
+      color: #e3e0ff;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 30px;
+      background: #ffffff20;
+      border: 1px solid #ffffff35;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.highlight {
+      background: #ffffff;
+      color: var(--purple-dark);
+      border-color: #ffffff;
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 23px;
+      color: #c9c4ff;
+      font-size: 13px;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -35px auto 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      padding: 26px 29px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--purple);
+      border-radius: 17px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro strong {
+      color: var(--purple-dark);
+      font-size: 17px;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 17px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      color: var(--purple-dark);
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 0 0 15px;
+    }
+
+    .card h3 {
+      color: var(--purple);
+      font-size: 16px;
+      margin: 22px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 23px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 9px;
+    }
+
+    .notice {
+      background: var(--purple-light);
+      border: 1px solid #dcd6ff;
+      border-left: 4px solid var(--purple);
+      border-radius: 11px;
+      padding: 17px 20px;
+      margin-top: 18px;
+      color: #514477;
+    }
+
+    .notice strong {
+      color: var(--purple-dark);
+    }
+
+    .notice.blue {
+      background: #eaf6f9;
+      border-color: #cce7ed;
+      border-left-color: var(--blue);
+      color: #355c68;
+    }
+
+    .notice.blue strong {
+      color: #12647e;
+    }
+
+    .notice.warning {
+      background: #fff8e8;
+      border-color: #f1e2b9;
+      border-left-color: #d5a13b;
+      color: #705b30;
+    }
+
+    .notice.warning strong {
+      color: #8a6819;
+    }
+
+    a {
+      color: var(--purple);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #21184d;
+      color: #d0c8eb;
+      text-align: center;
+      padding: 38px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #b9b2ff;
+      font-size: 19px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 20px 70px;
+      }
+
+      .brand {
+        gap: 13px;
+      }
+
+      .brand-icon {
+        width: 62px;
+        height: 62px;
+        font-size: 31px;
+      }
+
+      .brand-subtitle {
+        font-size: 13px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">📄</div>
+        <div>
+          <div class="brand-name">Folio PDF</div>
+          <span class="brand-subtitle">
+            Todas tus herramientas PDF en un solo lugar.
+          </span>
+        </div>
+      </div>
+
+      <h1>
+        Lee, crea, edita<br>
+        <span>y convierte PDF.</span>
+      </h1>
+
+      <p class="hero-description">
+        Administra tus documentos, consulta archivos PDF,
+        crea nuevos documentos, edita contenido y convierte
+        archivos desde una sola aplicación.
+      </p>
+
+      <div class="tags">
+        <span class="tag highlight">100 % local</span>
+        <span class="tag">Sin cuentas</span>
+        <span class="tag">Sin anuncios</span>
+        <span class="tag">Procesamiento local</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 26 de diciembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Tus documentos son tuyos. Tu privacidad también.</strong>
+      <p>
+        Folio PDF es una aplicación móvil que reúne herramientas
+        para leer, crear, editar, escanear y convertir documentos.
+        Este Aviso de Privacidad explica qué información puede
+        manejar la aplicación, cómo se utiliza y qué medidas
+        se contemplan para protegerla.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos personales</h2>
+
+      <p>
+        AVG Web, desarrollador de Folio PDF, es responsable
+        del tratamiento de los datos personales que, en su caso,
+        sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="http://avg1996.github.io/avisosprivacidad/index13.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de Folio PDF</h2>
+
+      <p>
+        Folio PDF es una aplicación móvil que proporciona
+        herramientas para trabajar con documentos PDF
+        y otros formatos compatibles.
+      </p>
+
+      <p>Sus funcionalidades pueden incluir:</p>
+
+      <ul>
+        <li>Detectar y visualizar documentos PDF del dispositivo.</li>
+        <li>Leer y navegar por archivos PDF.</li>
+        <li>Buscar texto dentro de documentos.</li>
+        <li>Crear documentos PDF.</li>
+        <li>Editar documentos y su contenido, según las funciones disponibles.</li>
+        <li>Convertir archivos entre formatos compatibles.</li>
+        <li>Escanear documentos mediante la cámara, si está disponible.</li>
+        <li>Organizar y administrar documentos.</li>
+        <li>Utilizar herramientas de oficina compatibles.</li>
+      </ul>
+
+      <p>
+        La disponibilidad de cada función dependerá de la
+        versión instalada de la aplicación.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        Para proporcionar sus funcionalidades, Folio PDF
+        puede procesar información que el usuario selecciona,
+        crea o introduce voluntariamente.
+      </p>
+
+      <h3>Documentos y archivos</h3>
+
+      <ul>
+        <li>Archivos PDF seleccionados por el usuario.</li>
+        <li>Documentos creados o editados desde la aplicación.</li>
+        <li>Archivos que se desean convertir a otros formatos.</li>
+        <li>Contenido textual e imágenes incorporados a los documentos.</li>
+        <li>Nombre, tamaño y formato de los archivos.</li>
+      </ul>
+
+      <h3>Información de escaneo</h3>
+
+      <ul>
+        <li>Fotografías de documentos capturadas con la cámara.</li>
+        <li>Imágenes seleccionadas para convertirlas en documentos.</li>
+        <li>Contenido visual utilizado para generar archivos PDF.</li>
+      </ul>
+
+      <h3>Preferencias de uso</h3>
+
+      <ul>
+        <li>Marcadores o páginas guardadas, si están disponibles.</li>
+        <li>Preferencias de lectura y visualización.</li>
+        <li>Configuraciones de conversión.</li>
+        <li>Archivos recientes, si la aplicación ofrece esa función.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información se utiliza para proporcionar las
+        funcionalidades de Folio PDF y permitir que el usuario
+        trabaje con sus documentos.
+      </p>
+
+      <ul>
+        <li>Abrir y visualizar archivos PDF.</li>
+        <li>Leer y navegar por los documentos.</li>
+        <li>Buscar contenido dentro de los archivos.</li>
+        <li>Crear y editar documentos.</li>
+        <li>Convertir archivos entre formatos compatibles.</li>
+        <li>Escanear documentos y generar archivos digitales.</li>
+        <li>Guardar documentos y preferencias.</li>
+        <li>Facilitar la organización y administración de archivos.</li>
+      </ul>
+
+      <p>
+        La información de los documentos no se utiliza
+        deliberadamente para crear perfiles publicitarios
+        ni para comercializar el contenido de los archivos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Procesamiento local de documentos</h2>
+
+      <p>
+        Folio PDF está diseñada para procesar los documentos
+        directamente en el dispositivo del usuario.
+      </p>
+
+      <p>
+        Las operaciones de lectura, creación, edición,
+        escaneo y conversión se realizan mediante las
+        herramientas disponibles en la aplicación.
+      </p>
+
+      <div class="notice blue">
+        <strong>Procesamiento local:</strong>
+        de acuerdo con el funcionamiento anunciado de Folio PDF,
+        los documentos se procesan en el dispositivo y no
+        necesitan enviarse a servidores externos para utilizar
+        las funciones principales.
+      </div>
+
+      <p>
+        Los documentos permanecen bajo el control del usuario,
+        quien decide cuáles abrir, modificar, guardar,
+        exportar o compartir.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Acceso a documentos y archivos</h2>
+
+      <p>
+        Para permitir la lectura y administración de documentos,
+        Folio PDF puede utilizar los mecanismos de selección
+        de archivos proporcionados por Android.
+      </p>
+
+      <p>
+        El usuario selecciona los documentos que desea abrir
+        o procesar mediante las opciones disponibles.
+      </p>
+
+      <p>
+        La aplicación debe limitar el acceso a los archivos
+        estrictamente necesarios para la función solicitada.
+      </p>
+
+      <p>
+        La selección de un documento no implica autorización
+        para utilizar su contenido con finalidades diferentes
+        a las descritas en este aviso.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Escaneo de documentos y uso de la cámara</h2>
+
+      <p>
+        Si el usuario utiliza la función de escaneo,
+        Folio PDF puede solicitar acceso a la cámara
+        del dispositivo.
+      </p>
+
+      <p>
+        Este permiso tiene como finalidad capturar imágenes
+        de documentos físicos y permitir su digitalización
+        o conversión a archivos PDF.
+      </p>
+
+      <p>
+        Las imágenes capturadas se procesan para proporcionar
+        la función solicitada y se guardan de acuerdo con
+        las opciones elegidas por el usuario.
+      </p>
+
+      <div class="notice">
+        <strong>Control del usuario:</strong>
+        la cámara se utiliza cuando el usuario activa
+        una función que requiere capturar documentos.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>8. Creación, edición y conversión de archivos</h2>
+
+      <p>
+        Folio PDF permite trabajar con documentos mediante
+        operaciones de creación, modificación y conversión
+        de formatos compatibles.
+      </p>
+
+      <p>
+        Durante estas operaciones, la aplicación puede
+        procesar el contenido de los archivos, incluyendo
+        texto, imágenes, páginas y otros elementos.
+      </p>
+
+      <p>
+        Los archivos resultantes se guardan en la ubicación
+        seleccionada por el usuario, de acuerdo con las
+        capacidades del dispositivo y de la aplicación.
+      </p>
+
+      <p>
+        La conversión puede modificar el formato o la
+        presentación de determinados elementos del documento.
+        Se recomienda revisar el archivo generado antes
+        de utilizarlo o compartirlo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Permisos del dispositivo</h2>
+
+      <p>
+        Folio PDF procura utilizar únicamente los permisos
+        necesarios para proporcionar sus funcionalidades.
+      </p>
+
+      <h3>Acceso a documentos</h3>
+      <p>
+        Para seleccionar, abrir, guardar y administrar
+        archivos mediante los mecanismos disponibles
+        en Android.
+      </p>
+
+      <h3>Cámara</h3>
+      <p>
+        Para escanear documentos físicos cuando el usuario
+        utiliza esa funcionalidad.
+      </p>
+
+      <h3>Almacenamiento</h3>
+      <p>
+        Para guardar documentos creados, editados,
+        escaneados o convertidos, cuando corresponda.
+      </p>
+
+      <p>
+        Los permisos solicitados deberán limitarse a los
+        estrictamente necesarios para las funciones
+        disponibles en cada versión.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Almacenamiento y conservación de documentos</h2>
+
+      <p>
+        Los documentos y archivos procesados por Folio PDF
+        pueden almacenarse localmente en el dispositivo
+        del usuario.
+      </p>
+
+      <p>
+        El usuario conserva el control sobre la ubicación
+        de los archivos y puede administrarlos mediante
+        las herramientas disponibles en Android.
+      </p>
+
+      <p>
+        La aplicación puede conservar preferencias y datos
+        necesarios para su funcionamiento, según las
+        características de la versión instalada.
+      </p>
+
+      <div class="notice warning">
+        <strong>Copias de seguridad:</strong>
+        dependiendo de la configuración del sistema operativo,
+        algunos datos de la aplicación pueden incluirse
+        en copias de seguridad del dispositivo. La eliminación
+        de la aplicación no garantiza la eliminación de todas
+        las copias externas.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>11. Sin cuentas ni registro online</h2>
+
+      <p>
+        Folio PDF está diseñada para utilizarse sin necesidad
+        de crear una cuenta, iniciar sesión o registrarse
+        en una plataforma online.
+      </p>
+
+      <p>
+        El usuario puede acceder a las funciones principales
+        directamente desde su dispositivo.
+      </p>
+
+      <p>
+        No es necesario proporcionar un correo electrónico
+        o una contraseña para utilizar las herramientas
+        locales de lectura, edición y conversión.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Conexión a Internet y servicios externos</h2>
+
+      <p>
+        Las funciones principales de Folio PDF están
+        diseñadas para trabajar localmente, sin requerir
+        una conexión permanente a Internet.
+      </p>
+
+      <p>
+        El funcionamiento anunciado de la aplicación
+        no requiere enviar documentos a servicios externos
+        para realizar las operaciones locales.
+      </p>
+
+      <p>
+        Si futuras versiones incorporan servicios online,
+        almacenamiento en la nube, integraciones o
+        funcionalidades remotas, se actualizará este aviso
+        para explicar el tratamiento de información
+        correspondiente.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>13. Publicidad, analítica y seguimiento</h2>
+
+      <p>
+        Folio PDF se presenta como una aplicación sin
+        anuncios publicitarios.
+      </p>
+
+      <p>
+        La aplicación no está diseñada para utilizar
+        el contenido de los documentos con fines
+        de publicidad personalizada.
+      </p>
+
+      <p>
+        Si en futuras versiones se incorporan herramientas
+        de analítica, diagnóstico, medición o servicios
+        de terceros, este aviso será actualizado para
+        informar sobre su funcionamiento y el tratamiento
+        de información correspondiente.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa los documentos ni el
+        contenido de los archivos procesados por Folio PDF.
+      </p>
+
+      <p>
+        El procesamiento local de las funciones principales
+        no requiere compartir los documentos con servidores
+        externos.
+      </p>
+
+      <p>
+        Si el usuario decide compartir, exportar o enviar
+        un documento mediante otra aplicación o servicio,
+        el tratamiento posterior dependerá de la plataforma
+        seleccionada.
+      </p>
+
+      <p>
+        El usuario es responsable de verificar el destinatario
+        y el contenido de los documentos antes de compartirlos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas
+        y organizativas razonables para proteger la
+        información manejada por Folio PDF.
+      </p>
+
+      <p>
+        El almacenamiento local ayuda a mantener los
+        documentos bajo el control del usuario, pero
+        no elimina los riesgos asociados al acceso
+        no autorizado al dispositivo.
+      </p>
+
+      <p>
+        Se recomienda utilizar bloqueo de pantalla,
+        mantener actualizado Android y evitar compartir
+        documentos confidenciales con destinatarios
+        no autorizados.
+      </p>
+
+      <p>
+        Ningún sistema digital puede garantizar
+        seguridad absoluta.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>16. Conservación y eliminación de datos</h2>
+
+      <p>
+        Los documentos creados, editados, escaneados
+        o convertidos se conservarán en las ubicaciones
+        elegidas por el usuario.
+      </p>
+
+      <p>
+        El usuario podrá eliminar sus archivos mediante
+        las herramientas de administración de documentos
+        del dispositivo o las opciones disponibles
+        en la aplicación.
+      </p>
+
+      <p>
+        La desinstalación puede eliminar los datos privados
+        de la aplicación, pero no necesariamente los archivos
+        que el usuario haya guardado en carpetas compartidas
+        ni las copias de seguridad existentes.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>17. Privacidad de menores de edad</h2>
+
+      <p>
+        Folio PDF es una herramienta de productividad
+        y administración de documentos de uso general.
+      </p>
+
+      <p>
+        No está diseñada para recopilar deliberadamente
+        información personal de menores de edad.
+      </p>
+
+      <p>
+        Cuando se utilice para procesar documentos que
+        contengan información de menores, deberán observarse
+        las autorizaciones y disposiciones legales aplicables.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>18. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así
+        como los demás derechos reconocidos por la legislación
+        mexicana aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el
+        tratamiento de datos personales, puedes contactar
+        a AVG Web mediante el siguiente correo:
+      </p>
+
+      <p>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        La solicitud deberá incluir información suficiente
+        para identificar el derecho que se desea ejercer
+        y permitir su atención conforme a la legislación.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>19. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad
+        para reflejar cambios en las funcionalidades de
+        Folio PDF, nuevas integraciones tecnológicas o
+        modificaciones en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma
+        página, indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>20. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes relacionadas
+        con este Aviso de Privacidad o con el tratamiento
+        de información en Folio PDF, puedes contactar
+        al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="http://avg1996.github.io/avisosprivacidad/index13.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>Folio PDF</strong><br>
+    Lee. Crea. Edita. Convierte.<br>
+    100 % local · Sin cuentas · Sin anuncios.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
