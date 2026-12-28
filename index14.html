@@ -1,0 +1,964 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3736d5">
+
+  <meta name="description" content="Aviso de Privacidad de FileMaster Nébula. Conoce cómo se maneja y protege la información al explorar, organizar, comprimir y visualizar archivos desde tu dispositivo.">
+
+  <title>Aviso de Privacidad | FileMaster Nébula</title>
+
+  <style>
+    :root {
+      --bg: #f1f3ff;
+      --surface: #ffffff;
+      --primary: #4845e5;
+      --primary-dark: #29247f;
+      --primary-light: #eeedff;
+      --blue: #398bdc;
+      --text: #25253b;
+      --muted: #74748b;
+      --border: #e2e3f4;
+      --shadow: 0 8px 28px rgba(45, 43, 135, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 22px 85px;
+      background:
+        radial-gradient(circle at 95% 5%, #6448ef 0, transparent 35%),
+        radial-gradient(circle at 5% 100%, #3978ed 0, transparent 40%),
+        linear-gradient(125deg, #2865dc, #4035d4 55%, #5424bb);
+      color: #fff;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #9b9aff;
+      opacity: .15;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 370px;
+      height: 370px;
+      top: -200px;
+      right: -90px;
+    }
+
+    .hero::after {
+      width: 290px;
+      height: 290px;
+      bottom: -210px;
+      left: -100px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .brand-icon {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 19px;
+      background: linear-gradient(145deg, #7776ff, #2822a2);
+      border: 1px solid #ffffff45;
+      box-shadow: 0 8px 25px #17105c55;
+      font-size: 39px;
+    }
+
+    .brand-name {
+      font-size: clamp(30px, 5vw, 45px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -1.4px;
+    }
+
+    .brand-subtitle {
+      display: block;
+      color: #dedcff;
+      font-size: 15px;
+      margin-top: 7px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 53px);
+      line-height: 1.15;
+      margin: 0 0 15px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: #b9d9ff;
+    }
+
+    .hero-description {
+      max-width: 720px;
+      color: #e3e6ff;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 30px;
+      background: #ffffff20;
+      border: 1px solid #ffffff40;
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.highlight {
+      background: #fff;
+      color: var(--primary-dark);
+      border-color: #fff;
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 23px;
+      color: #d4d7ff;
+      font-size: 13px;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -35px auto 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      padding: 26px 29px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 17px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro strong {
+      color: var(--primary-dark);
+      font-size: 17px;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 17px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      color: var(--primary-dark);
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 0 0 15px;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 16px;
+      margin: 22px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 23px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 9px;
+    }
+
+    .notice {
+      background: var(--primary-light);
+      border: 1px solid #dcd9ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 17px 20px;
+      margin-top: 18px;
+      color: #514b79;
+    }
+
+    .notice strong {
+      color: var(--primary-dark);
+    }
+
+    .notice.blue {
+      background: #eaf4ff;
+      border-color: #cbdff7;
+      border-left-color: var(--blue);
+      color: #3b5879;
+    }
+
+    .notice.blue strong {
+      color: #245b9b;
+    }
+
+    .notice.warning {
+      background: #fff8e8;
+      border-color: #f1e2b9;
+      border-left-color: #d5a13b;
+      color: #705b30;
+    }
+
+    .notice.warning strong {
+      color: #8a6819;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #211c62;
+      color: #d0d0ed;
+      text-align: center;
+      padding: 38px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #bfc4ff;
+      font-size: 19px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 20px 70px;
+      }
+
+      .brand {
+        gap: 13px;
+      }
+
+      .brand-icon {
+        width: 62px;
+        height: 62px;
+        font-size: 31px;
+      }
+
+      .brand-subtitle {
+        font-size: 13px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">🗂️</div>
+        <div>
+          <div class="brand-name">FileMaster Nébula</div>
+          <span class="brand-subtitle">
+            Tu almacenamiento, en órbita.
+          </span>
+        </div>
+      </div>
+
+      <h1>
+        Explora, organiza<br>
+        <span>y administra tus archivos.</span>
+      </h1>
+
+      <p class="hero-description">
+        Una herramienta para gestionar documentos,
+        comprimir archivos, encontrar duplicados y
+        visualizar contenido desde un solo lugar.
+      </p>
+
+      <div class="tags">
+        <span class="tag highlight">100 % local</span>
+        <span class="tag">Sin anuncios</span>
+        <span class="tag">Sin cuenta</span>
+        <span class="tag">Procesamiento local</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 27 de diciembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Tus archivos son tuyos. Tu privacidad también.</strong>
+      <p>
+        FileMaster Nébula es una aplicación diseñada para
+        explorar, organizar, comprimir y visualizar archivos
+        almacenados en tu dispositivo. Este Aviso de Privacidad
+        explica qué información puede manejar la aplicación,
+        para qué se utiliza y cómo se protege.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos personales</h2>
+
+      <p>
+        AVG Web, desarrollador de FileMaster Nébula, es
+        responsable del tratamiento de los datos personales
+        que, en su caso, sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://avg1996.github.io/avisosprivacidad/index14.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de FileMaster Nébula</h2>
+
+      <p>
+        FileMaster Nébula es una aplicación móvil de
+        administración de archivos que permite explorar,
+        organizar y gestionar documentos y contenido
+        multimedia desde el dispositivo.
+      </p>
+
+      <p>Entre sus funcionalidades se encuentran:</p>
+
+      <ul>
+        <li>Explorar archivos y carpetas.</li>
+        <li>Organizar y administrar documentos.</li>
+        <li>Comprimir archivos en formatos compatibles.</li>
+        <li>Detectar archivos duplicados mediante SHA-256.</li>
+        <li>Visualizar imágenes.</li>
+        <li>Abrir y consultar documentos PDF.</li>
+        <li>Visualizar archivos de texto.</li>
+        <li>Reproducir archivos de audio.</li>
+        <li>Reproducir archivos de video.</li>
+        <li>Consultar información y propiedades de archivos.</li>
+        <li>Administrar archivos almacenados localmente.</li>
+      </ul>
+
+      <p>
+        Las funciones disponibles pueden variar según
+        la versión instalada.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        Para proporcionar sus funcionalidades, FileMaster
+        Nébula puede procesar información relacionada con
+        los archivos y carpetas seleccionados o consultados
+        por el usuario.
+      </p>
+
+      <h3>Información de archivos</h3>
+
+      <ul>
+        <li>Nombres de archivos y carpetas.</li>
+        <li>Extensiones y formatos.</li>
+        <li>Tamaño de los archivos.</li>
+        <li>Fechas de creación o modificación, cuando estén disponibles.</li>
+        <li>Ubicaciones y rutas de almacenamiento accesibles.</li>
+        <li>Propiedades y metadatos de los archivos.</li>
+      </ul>
+
+      <h3>Contenido de documentos y archivos multimedia</h3>
+
+      <ul>
+        <li>Contenido de documentos PDF y archivos de texto.</li>
+        <li>Imágenes seleccionadas para visualizar.</li>
+        <li>Archivos de audio y video reproducidos.</li>
+        <li>Datos necesarios para comprimir o administrar archivos.</li>
+      </ul>
+
+      <h3>Información técnica para detectar duplicados</h3>
+
+      <ul>
+        <li>Valores hash SHA-256 generados a partir de archivos.</li>
+        <li>Información de tamaño utilizada para comparar archivos.</li>
+        <li>Resultados de las comparaciones de duplicados.</li>
+      </ul>
+
+      <div class="notice">
+        <strong>Importante:</strong>
+        los nombres, documentos, imágenes y demás archivos
+        pueden contener datos personales o información
+        confidencial. El usuario debe administrar estos
+        contenidos de forma responsable.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información procesada por FileMaster Nébula
+        se utiliza para proporcionar las funciones
+        de administración de archivos.
+      </p>
+
+      <ul>
+        <li>Mostrar archivos y carpetas disponibles.</li>
+        <li>Facilitar la búsqueda y organización de documentos.</li>
+        <li>Consultar propiedades y características de archivos.</li>
+        <li>Comprimir archivos en formatos compatibles.</li>
+        <li>Identificar posibles archivos duplicados.</li>
+        <li>Generar y comparar valores hash SHA-256.</li>
+        <li>Visualizar imágenes, PDF y archivos de texto.</li>
+        <li>Reproducir archivos de audio y video.</li>
+        <li>Facilitar la administración del almacenamiento.</li>
+      </ul>
+
+      <p>
+        El contenido de los archivos no se utiliza
+        deliberadamente para crear perfiles publicitarios
+        ni para comercializar información del usuario.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Acceso a archivos y carpetas</h2>
+
+      <p>
+        Para explorar y administrar el almacenamiento,
+        FileMaster Nébula puede utilizar los mecanismos
+        de acceso a archivos proporcionados por Android.
+      </p>
+
+      <p>
+        El usuario podrá seleccionar documentos o carpetas
+        mediante las opciones disponibles en el sistema
+        operativo.
+      </p>
+
+      <p>
+        El acceso a archivos tiene como finalidad permitir
+        las operaciones solicitadas por el usuario, como
+        visualizar, organizar, comprimir o comparar documentos.
+      </p>
+
+      <p>
+        La aplicación deberá limitar el acceso a los archivos
+        a las ubicaciones y permisos necesarios para las
+        funcionalidades que ofrece.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Detección de archivos duplicados mediante SHA-256</h2>
+
+      <p>
+        FileMaster Nébula puede utilizar el algoritmo
+        criptográfico SHA-256 para generar identificadores
+        digitales de archivos y facilitar la detección
+        de posibles duplicados.
+      </p>
+
+      <p>
+        Estos valores hash se calculan a partir del contenido
+        de los archivos y permiten comparar si dos archivos
+        presentan el mismo resultado criptográfico.
+      </p>
+
+      <p>
+        La comparación puede complementarse con información
+        como el tamaño y las propiedades de los archivos.
+      </p>
+
+      <div class="notice blue">
+        <strong>Procesamiento local:</strong>
+        los valores SHA-256 se utilizan como herramienta
+        técnica para comparar archivos. No están destinados
+        a identificar personalmente al usuario ni a crear
+        perfiles de comportamiento.
+      </div>
+
+      <p>
+        La detección de duplicados no implica que los archivos
+        se eliminen automáticamente. Cualquier operación
+        de eliminación deberá depender de las opciones
+        disponibles y de la decisión del usuario.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Compresión de archivos</h2>
+
+      <p>
+        La aplicación puede procesar archivos seleccionados
+        por el usuario para comprimirlos mediante formatos
+        compatibles.
+      </p>
+
+      <p>
+        Durante este proceso se puede acceder temporalmente
+        al contenido de los archivos para generar un archivo
+        comprimido.
+      </p>
+
+      <p>
+        Los archivos resultantes se guardan en la ubicación
+        seleccionada por el usuario, de acuerdo con las
+        funcionalidades disponibles.
+      </p>
+
+      <p>
+        La compresión no implica que el contenido de los
+        archivos se envíe a servidores externos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Visores de imágenes, PDF, texto, audio y video</h2>
+
+      <p>
+        FileMaster Nébula integra herramientas para consultar
+        distintos tipos de archivos desde el dispositivo.
+      </p>
+
+      <h3>Imágenes</h3>
+      <p>
+        Permite abrir y visualizar imágenes compatibles
+        seleccionadas por el usuario.
+      </p>
+
+      <h3>Documentos PDF</h3>
+      <p>
+        Permite consultar documentos PDF almacenados
+        localmente.
+      </p>
+
+      <h3>Archivos de texto</h3>
+      <p>
+        Permite visualizar el contenido de archivos
+        de texto compatibles.
+      </p>
+
+      <h3>Audio y video</h3>
+      <p>
+        Permite reproducir archivos multimedia compatibles
+        mediante las herramientas disponibles en la aplicación.
+      </p>
+
+      <p>
+        El acceso a estos contenidos se realiza con la
+        finalidad de proporcionar las funciones de
+        visualización y reproducción solicitadas.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Almacenamiento y procesamiento local</h2>
+
+      <p>
+        FileMaster Nébula está diseñada para realizar
+        sus operaciones principales directamente en
+        el dispositivo del usuario.
+      </p>
+
+      <p>
+        La exploración, organización, compresión,
+        comparación de archivos y visualización de
+        contenido se llevan a cabo mediante las
+        herramientas disponibles localmente.
+      </p>
+
+      <div class="notice blue">
+        <strong>100 % local:</strong>
+        de acuerdo con el funcionamiento anunciado,
+        las funciones principales no requieren enviar
+        documentos, imágenes, archivos multimedia
+        ni valores hash a servidores externos.
+      </div>
+
+      <p>
+        El usuario conserva el control sobre los archivos
+        que selecciona, administra, comprime o elimina.
+      </p>
+
+      <p>
+        La información almacenada por la aplicación puede
+        incluir preferencias, favoritos, historial o datos
+        de organización, si dichas funciones están disponibles.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Permisos del dispositivo</h2>
+
+      <p>
+        FileMaster Nébula procura utilizar únicamente
+        los permisos necesarios para proporcionar
+        sus funcionalidades.
+      </p>
+
+      <h3>Acceso a archivos y carpetas</h3>
+      <p>
+        Para explorar, abrir, organizar y administrar
+        documentos y archivos seleccionados por el usuario.
+      </p>
+
+      <h3>Acceso al almacenamiento</h3>
+      <p>
+        Para guardar archivos comprimidos, administrar
+        documentos y realizar operaciones compatibles.
+      </p>
+
+      <h3>Otros permisos</h3>
+      <p>
+        Cualquier permiso adicional deberá corresponder
+        a una funcionalidad concreta y solicitarse conforme
+        a las necesidades técnicas de la aplicación.
+      </p>
+
+      <p>
+        Los permisos pueden variar según la versión de Android
+        y las funciones disponibles en cada versión de
+        FileMaster Nébula.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Sin cuenta ni registro online</h2>
+
+      <p>
+        FileMaster Nébula está diseñada para utilizarse
+        sin necesidad de crear una cuenta, iniciar sesión
+        o registrarse en una plataforma online.
+      </p>
+
+      <p>
+        El usuario puede acceder a las funciones principales
+        directamente desde su dispositivo.
+      </p>
+
+      <p>
+        No es necesario proporcionar un correo electrónico
+        ni una contraseña para utilizar las herramientas
+        locales de administración de archivos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>12. Conexión a Internet y servicios externos</h2>
+
+      <p>
+        Las funciones principales de FileMaster Nébula
+        están diseñadas para trabajar localmente.
+      </p>
+
+      <p>
+        La exploración, compresión, detección de duplicados
+        y visualización de archivos no requieren enviar
+        su contenido a servicios externos.
+      </p>
+
+      <p>
+        Si futuras versiones incorporan integraciones,
+        servicios online, almacenamiento en la nube
+        o funcionalidades remotas, este aviso será
+        actualizado para explicar el tratamiento
+        de información correspondiente.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>13. Publicidad, analítica y seguimiento</h2>
+
+      <p>
+        FileMaster Nébula se presenta como una aplicación
+        sin anuncios publicitarios.
+      </p>
+
+      <p>
+        La aplicación no está diseñada para utilizar
+        el contenido de los archivos con fines de
+        publicidad personalizada.
+      </p>
+
+      <p>
+        Si en futuras versiones se incorporan herramientas
+        de analítica, diagnóstico, medición, informes
+        de fallos o servicios de terceros, este aviso
+        será actualizado para informar sobre su
+        funcionamiento y el tratamiento de información.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa los archivos ni el contenido
+        de los documentos administrados mediante FileMaster
+        Nébula.
+      </p>
+
+      <p>
+        El funcionamiento local de las herramientas principales
+        no requiere compartir los archivos con servidores
+        externos.
+      </p>
+
+      <p>
+        Si el usuario decide compartir o enviar un archivo
+        mediante otra aplicación o servicio, el tratamiento
+        posterior dependerá de la plataforma seleccionada.
+      </p>
+
+      <p>
+        El usuario es responsable de verificar los archivos
+        y destinatarios antes de compartir información.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas
+        y organizativas razonables para proteger la
+        información manejada por FileMaster Nébula.
+      </p>
+
+      <p>
+        El procesamiento local ayuda a mantener los archivos
+        bajo el control del usuario, pero no elimina los
+        riesgos asociados al acceso no autorizado al dispositivo.
+      </p>
+
+      <p>
+        Se recomienda utilizar bloqueo de pantalla,
+        mantener actualizado Android y evitar almacenar
+        información confidencial en ubicaciones compartidas
+        o de acceso público.
+      </p>
+
+      <p>
+        Ningún sistema digital puede garantizar seguridad
+        absoluta.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>16. Conservación y eliminación de información</h2>
+
+      <p>
+        Los archivos administrados mediante FileMaster Nébula
+        se conservan en las ubicaciones elegidas por el usuario.
+      </p>
+
+      <p>
+        El usuario podrá eliminar, mover o administrar
+        sus documentos mediante las opciones disponibles
+        en la aplicación o en el sistema operativo.
+      </p>
+
+      <p>
+        Los datos de configuración o preferencias locales
+        podrán conservarse mientras sean necesarios
+        para proporcionar las funciones de la aplicación.
+      </p>
+
+      <div class="notice warning">
+        <strong>Copias de seguridad:</strong>
+        dependiendo de la configuración de Android,
+        algunos datos de la aplicación podrían incluirse
+        en copias de seguridad. La desinstalación no
+        garantiza la eliminación de archivos guardados
+        en carpetas compartidas ni de copias externas.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>17. Privacidad de menores de edad</h2>
+
+      <p>
+        FileMaster Nébula es una herramienta de administración
+        de archivos de uso general.
+      </p>
+
+      <p>
+        No está diseñada para recopilar deliberadamente
+        información personal de menores de edad.
+      </p>
+
+      <p>
+        Cuando se utilice para administrar documentos
+        que contengan información de menores, deberán
+        observarse las autorizaciones y disposiciones
+        legales aplicables.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>18. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos de acceso,
+        rectificación, cancelación y oposición (ARCO), así
+        como los demás derechos reconocidos por la legislación
+        mexicana aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con el
+        tratamiento de datos personales, puedes contactar
+        a AVG Web mediante el siguiente correo:
+      </p>
+
+      <p>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        La solicitud deberá incluir información suficiente
+        para identificar el derecho que se desea ejercer
+        y permitir su atención conforme a la legislación.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>19. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad
+        para reflejar cambios en las funcionalidades de
+        FileMaster Nébula, nuevas integraciones tecnológicas
+        o modificaciones en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta misma
+        página, indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>20. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes relacionadas
+        con este Aviso de Privacidad o con el tratamiento
+        de información en FileMaster Nébula, puedes contactar
+        al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://avg1996.github.io/avisosprivacidad/index14.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>FileMaster Nébula</strong><br>
+    Tu almacenamiento, en órbita.<br>
+    100 % local · Sin anuncios · Sin cuenta.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
