@@ -1,0 +1,1056 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#283783">
+
+  <meta name="description" content="Aviso de Privacidad de OfficeHub. Conoce cómo se procesa, almacena y protege tu información al crear, editar y administrar documentos, hojas de cálculo, presentaciones y notas.">
+
+  <title>Aviso de Privacidad | OfficeHub</title>
+
+  <style>
+    :root {
+      --bg: #f2f4fc;
+      --surface: #ffffff;
+      --primary: #304b9b;
+      --primary-dark: #202b70;
+      --primary-light: #edf0ff;
+      --text: #292d3e;
+      --muted: #73798e;
+      --border: #e2e6f2;
+      --shadow: 0 8px 28px rgba(32, 43, 112, .08);
+      --word: #315caa;
+      --excel: #21794b;
+      --powerpoint: #d74627;
+      --notes: #b98200;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 22px 85px;
+      background:
+        radial-gradient(circle at 95% 5%, #5969c1 0, transparent 35%),
+        radial-gradient(circle at 5% 100%, #3e519e 0, transparent 40%),
+        linear-gradient(125deg, #202d79, #344a9d 65%, #5365b8);
+      color: #ffffff;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #a9b7ff;
+      opacity: .12;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 370px;
+      height: 370px;
+      top: -190px;
+      right: -100px;
+    }
+
+    .hero::after {
+      width: 300px;
+      height: 300px;
+      bottom: -210px;
+      left: -100px;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .brand-icon {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 17px;
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 8px 25px #111b5055;
+      font-size: 42px;
+    }
+
+    .brand-name {
+      font-size: clamp(34px, 5vw, 48px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+
+    .brand-subtitle {
+      display: block;
+      color: #dce3ff;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 53px);
+      line-height: 1.15;
+      margin: 0 0 15px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: #c6d1ff;
+    }
+
+    .hero-description {
+      max-width: 720px;
+      color: #e0e5ff;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 17px;
+      border-radius: 30px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tag.word {
+      background: var(--word);
+    }
+
+    .tag.excel {
+      background: var(--excel);
+    }
+
+    .tag.powerpoint {
+      background: var(--powerpoint);
+    }
+
+    .tag.notes {
+      background: var(--notes);
+    }
+
+    .date {
+      display: inline-block;
+      margin-top: 23px;
+      color: #d4dcff;
+      font-size: 13px;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: -35px auto 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro {
+      padding: 26px 29px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 17px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro strong {
+      color: var(--primary-dark);
+      font-size: 17px;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 29px;
+      margin-bottom: 18px;
+      border-radius: 17px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      color: var(--primary-dark);
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 0 0 15px;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 16px;
+      margin: 22px 0 8px;
+    }
+
+    .card p {
+      margin: 10px 0;
+    }
+
+    .card ul {
+      padding-left: 23px;
+      margin: 12px 0;
+    }
+
+    .card li {
+      margin-bottom: 9px;
+    }
+
+    .notice {
+      background: var(--primary-light);
+      border: 1px solid #dce2ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 17px 20px;
+      margin-top: 18px;
+      color: #4c557c;
+    }
+
+    .notice strong {
+      color: var(--primary-dark);
+    }
+
+    .notice.blue {
+      background: #eaf4ff;
+      border-color: #cbdff7;
+      border-left-color: #398bdc;
+      color: #3b5879;
+    }
+
+    .notice.blue strong {
+      color: #245b9b;
+    }
+
+    .notice.warning {
+      background: #fff8e8;
+      border-color: #f1e2b9;
+      border-left-color: #d5a13b;
+      color: #705b30;
+    }
+
+    .notice.warning strong {
+      color: #8a6819;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #202b70;
+      color: #d0d8f4;
+      text-align: center;
+      padding: 38px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #ffffff;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 20px 70px;
+      }
+
+      .brand {
+        gap: 13px;
+      }
+
+      .brand-icon {
+        width: 62px;
+        height: 62px;
+        font-size: 34px;
+      }
+
+      .brand-subtitle {
+        font-size: 13px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="brand">
+        <div class="brand-icon">📄</div>
+        <div>
+          <div class="brand-name">OfficeHub</div>
+          <span class="brand-subtitle">
+            Todas tus herramientas de oficina en un solo lugar.
+          </span>
+        </div>
+      </div>
+
+      <h1>
+        Crea, edita y organiza<br>
+        <span>tu trabajo digital.</span>
+      </h1>
+
+      <p class="hero-description">
+        Una suite de productividad para crear documentos,
+        hojas de cálculo, presentaciones y notas desde
+        tu dispositivo.
+      </p>
+
+      <div class="tags">
+        <span class="tag word">Word</span>
+        <span class="tag excel">Excel</span>
+        <span class="tag powerpoint">PowerPoint</span>
+        <span class="tag notes">Notas</span>
+      </div>
+
+      <span class="date">
+        Última actualización: 28 de diciembre de 2026
+      </span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <strong>Tu trabajo es tuyo. Tu privacidad también.</strong>
+      <p>
+        OfficeHub reúne herramientas para crear, consultar,
+        editar y administrar documentos, hojas de cálculo,
+        presentaciones y notas. Este Aviso de Privacidad
+        explica qué información puede procesarse, cómo
+        se utiliza y qué opciones tiene el usuario para
+        administrar sus datos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del tratamiento de datos personales</h2>
+
+      <p>
+        AVG Web, desarrollador de OfficeHub, es responsable
+        del tratamiento de los datos personales que, en su
+        caso, sean recopilados mediante la aplicación.
+      </p>
+
+      <p><strong>Desarrollador:</strong> AVG Web</p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://avg1996.github.io/avisosprivacidad/index15.html"
+           target="_blank" rel="noopener noreferrer">
+          Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Acerca de OfficeHub</h2>
+
+      <p>
+        OfficeHub es una aplicación móvil de productividad
+        que integra diferentes herramientas para trabajar
+        con documentos y archivos de oficina.
+      </p>
+
+      <p>Entre sus funcionalidades se encuentran:</p>
+
+      <ul>
+        <li>Crear, consultar y editar documentos de texto.</li>
+        <li>Trabajar con hojas de cálculo.</li>
+        <li>Crear y editar presentaciones.</li>
+        <li>Crear, consultar y organizar notas personales.</li>
+        <li>Abrir y administrar documentos compatibles con DOCX.</li>
+        <li>Trabajar con archivos XLSX.</li>
+        <li>Consultar y editar presentaciones PPTX compatibles.</li>
+        <li>Exportar documentos a formato PDF.</li>
+        <li>Guardar archivos en el almacenamiento del dispositivo.</li>
+        <li>Conectarse opcionalmente con servicios de Google compatibles.</li>
+      </ul>
+
+      <p>
+        La disponibilidad de cada función dependerá
+        de la versión instalada y de las integraciones
+        habilitadas por el usuario.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Información que puede procesar la aplicación</h2>
+
+      <p>
+        Para proporcionar sus funcionalidades, OfficeHub
+        puede procesar información que el usuario introduce,
+        crea, selecciona, importa o guarda mediante
+        la aplicación.
+      </p>
+
+      <h3>Documentos de texto</h3>
+
+      <ul>
+        <li>Texto y contenido de documentos.</li>
+        <li>Formato, estilos y estructura de los documentos.</li>
+        <li>Imágenes y elementos incorporados.</li>
+        <li>Nombres y propiedades de los archivos.</li>
+      </ul>
+
+      <h3>Hojas de cálculo</h3>
+
+      <ul>
+        <li>Datos introducidos en celdas.</li>
+        <li>Fórmulas y resultados de cálculos.</li>
+        <li>Hojas, tablas y estructura de los libros.</li>
+        <li>Formato y propiedades de los archivos.</li>
+      </ul>
+
+      <h3>Presentaciones</h3>
+
+      <ul>
+        <li>Texto de diapositivas.</li>
+        <li>Imágenes y elementos visuales.</li>
+        <li>Diseños, estructuras y formatos.</li>
+        <li>Contenido y propiedades de las presentaciones.</li>
+      </ul>
+
+      <h3>Notas</h3>
+
+      <ul>
+        <li>Texto de las notas creadas por el usuario.</li>
+        <li>Títulos y contenido de las anotaciones.</li>
+        <li>Fechas de creación o modificación, cuando estén disponibles.</li>
+      </ul>
+
+      <h3>Información técnica</h3>
+
+      <ul>
+        <li>Nombre y formato de los archivos.</li>
+        <li>Tamaño y ubicación de almacenamiento.</li>
+        <li>Preferencias de la aplicación.</li>
+        <li>Información necesaria para abrir y guardar documentos.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidades del tratamiento</h2>
+
+      <p>
+        La información se procesa para proporcionar
+        las funcionalidades de productividad de OfficeHub.
+      </p>
+
+      <ul>
+        <li>Crear y editar documentos de texto.</li>
+        <li>Crear y administrar hojas de cálculo.</li>
+        <li>Diseñar y modificar presentaciones.</li>
+        <li>Crear y organizar notas.</li>
+        <li>Abrir archivos en formatos compatibles.</li>
+        <li>Guardar y exportar documentos.</li>
+        <li>Convertir documentos a PDF.</li>
+        <li>Conservar las preferencias de uso.</li>
+        <li>Facilitar la conexión con servicios externos autorizados.</li>
+      </ul>
+
+      <p>
+        El contenido de los documentos y notas no se utiliza
+        deliberadamente para crear perfiles publicitarios
+        ni para comercializar la información del usuario.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Procesamiento local de documentos</h2>
+
+      <p>
+        OfficeHub está diseñada para permitir la creación,
+        edición y administración de documentos directamente
+        desde el dispositivo.
+      </p>
+
+      <p>
+        Las operaciones locales pueden incluir la edición
+        de textos, modificación de hojas de cálculo,
+        elaboración de presentaciones, administración
+        de notas y exportación de documentos.
+      </p>
+
+      <div class="notice blue">
+        <strong>Procesamiento local:</strong>
+        los archivos trabajados mediante las funciones
+        locales pueden permanecer en el almacenamiento
+        del dispositivo sin necesidad de enviarse
+        a servidores externos.
+      </div>
+
+      <p>
+        El usuario conserva el control sobre los documentos
+        que crea, importa, edita, guarda o comparte.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Acceso a documentos y almacenamiento</h2>
+
+      <p>
+        Para abrir, importar y guardar documentos,
+        OfficeHub puede utilizar los mecanismos de acceso
+        a archivos proporcionados por Android.
+      </p>
+
+      <p>
+        El usuario puede seleccionar los archivos que desea
+        utilizar mediante las opciones disponibles
+        en el sistema operativo.
+      </p>
+
+      <p>
+        La aplicación puede acceder a los documentos
+        necesarios para las operaciones solicitadas,
+        como edición, lectura, conversión o exportación.
+      </p>
+
+      <p>
+        La selección de un archivo no autoriza su utilización
+        para finalidades diferentes a las descritas
+        en este aviso.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Integración con Google Docs, Sheets, Slides y Keep</h2>
+
+      <p>
+        OfficeHub puede ofrecer conexiones opcionales
+        con servicios de Google para facilitar el trabajo
+        con documentos, hojas de cálculo, presentaciones
+        y notas.
+      </p>
+
+      <p>Las integraciones compatibles pueden incluir:</p>
+
+      <ul>
+        <li>Google Docs para documentos de texto.</li>
+        <li>Google Sheets para hojas de cálculo.</li>
+        <li>Google Slides para presentaciones.</li>
+        <li>Google Keep para notas.</li>
+      </ul>
+
+      <h3>Autorización del usuario</h3>
+
+      <p>
+        Cuando el usuario decide conectar una cuenta
+        de Google, puede ser necesario utilizar mecanismos
+        de autenticación y autorización proporcionados
+        por Google.
+      </p>
+
+      <p>
+        El acceso dependerá de los permisos concedidos
+        y de las funciones de integración disponibles.
+        OfficeHub no necesita conocer ni almacenar
+        la contraseña de Google para utilizar una
+        autorización basada en los mecanismos oficiales
+        de acceso.
+      </p>
+
+      <h3>Información que puede procesarse</h3>
+
+      <ul>
+        <li>Identificadores básicos de la cuenta autorizada.</li>
+        <li>Documentos seleccionados para abrir o editar.</li>
+        <li>Hojas de cálculo y presentaciones autorizadas.</li>
+        <li>Notas seleccionadas para consultar o administrar.</li>
+        <li>Información necesaria para mantener una conexión autorizada.</li>
+      </ul>
+
+      <h3>Servicios de Google</h3>
+
+      <p>
+        Cuando el usuario utiliza una integración de Google,
+        la información correspondiente puede ser procesada
+        por Google de acuerdo con sus propios términos,
+        políticas de privacidad y configuraciones de cuenta.
+      </p>
+
+      <p>
+        El usuario puede consultar la política de privacidad
+        de Google en:
+      </p>
+
+      <p>
+        <a href="https://policies.google.com/privacy"
+           target="_blank" rel="noopener noreferrer">
+          https://policies.google.com/privacy
+        </a>
+      </p>
+
+      <p>
+        La autorización de acceso puede revocarse desde
+        las opciones de seguridad y permisos de la cuenta
+        de Google.
+      </p>
+
+      <div class="notice warning">
+        <strong>Integraciones opcionales:</strong>
+        las funciones locales de OfficeHub pueden utilizarse
+        independientemente de las conexiones con Google.
+        La sincronización o el acceso a servicios externos
+        requiere las autorizaciones correspondientes
+        y puede necesitar conexión a Internet.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>8. Exportación de documentos a PDF</h2>
+
+      <p>
+        OfficeHub puede permitir exportar documentos,
+        hojas de cálculo y presentaciones a formato PDF.
+      </p>
+
+      <p>
+        Durante el proceso de exportación, la aplicación
+        puede procesar el contenido del documento para
+        generar un archivo compatible con el formato PDF.
+      </p>
+
+      <p>
+        Los archivos generados se guardan en la ubicación
+        seleccionada por el usuario, de acuerdo con
+        las opciones disponibles.
+      </p>
+
+      <p>
+        El contenido de los documentos exportados no se
+        utiliza deliberadamente para finalidades ajenas
+        a la conversión solicitada.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Notas y contenido personal</h2>
+
+      <p>
+        OfficeHub permite crear y administrar notas
+        que pueden contener información personal,
+        recordatorios, ideas, listas y otros contenidos
+        introducidos por el usuario.
+      </p>
+
+      <p>
+        Las notas se procesan para permitir su creación,
+        edición, consulta y almacenamiento.
+      </p>
+
+      <p>
+        Si el usuario decide conectar Google Keep,
+        el contenido seleccionado para dicha integración
+        podrá procesarse mediante los servicios
+        autorizados de Google.
+      </p>
+
+      <p>
+        Se recomienda evitar introducir contraseñas,
+        credenciales bancarias u otra información
+        especialmente confidencial en notas que
+        puedan compartirse o sincronizarse.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>10. Conexión a Internet y funcionamiento sin conexión</h2>
+
+      <p>
+        OfficeHub está diseñada para proporcionar
+        herramientas de productividad que pueden
+        utilizarse localmente y sin una conexión
+        permanente a Internet.
+      </p>
+
+      <p>
+        La creación y edición local de documentos,
+        hojas de cálculo, presentaciones y notas
+        puede realizarse sin utilizar servicios
+        externos, según las capacidades de la versión.
+      </p>
+
+      <p>
+        Algunas funciones opcionales, como la conexión
+        con Google Docs, Sheets, Slides o Keep,
+        pueden requerir acceso a Internet.
+      </p>
+
+      <p>
+        La disponibilidad de estas integraciones dependerá
+        de la conexión, los permisos concedidos y los
+        servicios externos correspondientes.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>11. Almacenamiento y conservación de información</h2>
+
+      <p>
+        Los documentos, hojas de cálculo, presentaciones
+        y notas creados localmente pueden almacenarse
+        en el dispositivo del usuario.
+      </p>
+
+      <p>
+        El usuario conserva el control sobre los archivos
+        guardados en las ubicaciones que seleccione.
+      </p>
+
+      <p>
+        Cuando se utilizan integraciones externas,
+        determinados documentos o datos pueden permanecer
+        almacenados en los servicios asociados, de acuerdo
+        con la configuración de la cuenta y las políticas
+        del proveedor.
+      </p>
+
+      <div class="notice warning">
+        <strong>Copias de seguridad:</strong>
+        dependiendo de la configuración de Android
+        y de los servicios externos utilizados,
+        determinados datos podrían incluirse en
+        copias de seguridad o sincronizaciones.
+        La desinstalación de OfficeHub no garantiza
+        la eliminación de documentos guardados
+        en servicios externos.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>12. Permisos del dispositivo</h2>
+
+      <p>
+        OfficeHub procura utilizar únicamente los permisos
+        necesarios para proporcionar sus funcionalidades.
+      </p>
+
+      <h3>Acceso a documentos y archivos</h3>
+      <p>
+        Para abrir, importar, editar, guardar y exportar
+        documentos mediante los mecanismos disponibles
+        en Android.
+      </p>
+
+      <h3>Almacenamiento</h3>
+      <p>
+        Para administrar documentos y guardar los archivos
+        generados por el usuario.
+      </p>
+
+      <h3>Conexión a Internet</h3>
+      <p>
+        Para las integraciones opcionales con servicios
+        externos, como las herramientas de Google,
+        cuando el usuario decida utilizarlas.
+      </p>
+
+      <p>
+        Los permisos solicitados pueden variar según
+        las funciones disponibles y la versión de Android.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>13. Publicidad, analítica y seguimiento</h2>
+
+      <p>
+        OfficeHub se presenta como una aplicación
+        sin anuncios publicitarios.
+      </p>
+
+      <p>
+        La aplicación no está diseñada para utilizar
+        el contenido de documentos, hojas de cálculo,
+        presentaciones o notas con fines de publicidad
+        personalizada.
+      </p>
+
+      <p>
+        Si en futuras versiones se incorporan herramientas
+        de analítica, diagnóstico, medición o servicios
+        de terceros, este aviso será actualizado para
+        informar sobre el tratamiento de información
+        correspondiente.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>14. Compartición y transferencia de información</h2>
+
+      <p>
+        AVG Web no comercializa los documentos, notas
+        ni contenido de archivos procesados mediante
+        OfficeHub.
+      </p>
+
+      <p>
+        Los documentos trabajados mediante funciones
+        locales no necesitan compartirse con servidores
+        externos para realizar las operaciones locales.
+      </p>
+
+      <p>
+        Sin embargo, cuando el usuario decide utilizar
+        una integración con Google, sincronizar contenido
+        o compartir documentos mediante otra plataforma,
+        la información correspondiente puede ser procesada
+        por el proveedor seleccionado.
+      </p>
+
+      <p>
+        El usuario es responsable de verificar los permisos,
+        destinatarios y contenido antes de compartir
+        información.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>15. Seguridad de la información</h2>
+
+      <p>
+        AVG Web procura implementar medidas técnicas
+        y organizativas razonables para proteger
+        la información manejada por OfficeHub.
+      </p>
+
+      <p>
+        El almacenamiento local permite mantener
+        determinados documentos bajo el control
+        del usuario, pero no elimina los riesgos
+        asociados al acceso no autorizado al dispositivo.
+      </p>
+
+      <p>
+        En el caso de integraciones externas,
+        la seguridad también dependerá de los
+        mecanismos y medidas implementados por
+        los proveedores correspondientes.
+      </p>
+
+      <p>
+        Se recomienda utilizar bloqueo de pantalla,
+        mantener actualizado el dispositivo y evitar
+        compartir documentos confidenciales con
+        destinatarios no autorizados.
+      </p>
+
+      <p>
+        Ningún sistema digital puede garantizar
+        seguridad absoluta.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>16. Eliminación de información y desconexión de cuentas</h2>
+
+      <p>
+        El usuario puede eliminar documentos, hojas
+        de cálculo, presentaciones y notas mediante
+        las opciones disponibles en la aplicación
+        o en el sistema operativo.
+      </p>
+
+      <p>
+        Los datos locales de configuración pueden
+        eliminarse mediante las opciones de Android
+        o al desinstalar la aplicación, según el
+        tipo de almacenamiento utilizado.
+      </p>
+
+      <p>
+        Si se conecta una cuenta de Google, el usuario
+        podrá revocar los permisos concedidos desde
+        la configuración de seguridad de su cuenta.
+      </p>
+
+      <p>
+        La revocación de permisos de OfficeHub no implica
+        necesariamente la eliminación de los documentos
+        que ya se hayan guardado en Google Docs, Sheets,
+        Slides o Keep.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>17. Privacidad de menores de edad</h2>
+
+      <p>
+        OfficeHub es una herramienta de productividad
+        de uso general.
+      </p>
+
+      <p>
+        No está diseñada para recopilar deliberadamente
+        información personal de menores de edad.
+      </p>
+
+      <p>
+        Cuando se utilice para crear o administrar
+        documentos que contengan información de menores,
+        deberán observarse las autorizaciones y
+        disposiciones legales aplicables.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>18. Derechos de los usuarios</h2>
+
+      <p>
+        Los usuarios podrán ejercer los derechos
+        de acceso, rectificación, cancelación y
+        oposición (ARCO), así como los demás derechos
+        reconocidos por la legislación mexicana aplicable.
+      </p>
+
+      <p>
+        Para presentar una solicitud relacionada con
+        el tratamiento de datos personales por parte
+        de AVG Web, puedes contactar mediante el
+        siguiente correo electrónico:
+      </p>
+
+      <p>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        Las solicitudes deberán incluir información
+        suficiente para identificar el derecho que
+        se desea ejercer y permitir su atención
+        conforme a la legislación aplicable.
+      </p>
+
+      <p>
+        Los datos almacenados directamente en cuentas
+        de terceros, como Google, también estarán
+        sujetos a los mecanismos de privacidad y
+        administración de dichos proveedores.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>19. Modificaciones al aviso de privacidad</h2>
+
+      <p>
+        AVG Web podrá actualizar este Aviso de Privacidad
+        para reflejar cambios en las funcionalidades
+        de OfficeHub, nuevas integraciones tecnológicas,
+        modificaciones en los permisos de la aplicación
+        o cambios en la legislación aplicable.
+      </p>
+
+      <p>
+        La versión vigente estará disponible en esta
+        misma página, indicando su fecha de actualización.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>20. Contacto</h2>
+
+      <p>
+        Si tienes dudas, comentarios o solicitudes
+        relacionadas con este Aviso de Privacidad
+        o con el tratamiento de información en
+        OfficeHub, puedes contactar al desarrollador:
+      </p>
+
+      <p><strong>AVG Web</strong></p>
+      <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+
+      <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:avg199@live.com.mx">
+          avg199@live.com.mx
+        </a>
+      </p>
+
+      <p>
+        <strong>Sitio web:</strong>
+        <a href="https://avg1996.github.io/avisosprivacidad/index15.html"
+           target="_blank" rel="noopener noreferrer">
+         Aviso de Privacidad
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>OfficeHub</strong><br>
+    Word · Excel · PowerPoint · Notas<br>
+    Productividad en un solo lugar.<br>
+    Desarrollado por AVG Web.<br>
+    © 2026 AVG Web. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
